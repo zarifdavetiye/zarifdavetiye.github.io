@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nilüfer · Örnek davetiye</title>
+<meta name="description" content="Nilüfer · etkileşimli dijital davetiye şablonu (örnek bilgilerle)">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f3a3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='25' cy='34' r='15' fill='none' stroke='%23c9a24e' stroke-width='5'/%3E%3Ccircle cx='40' cy='30' r='15' fill='none' stroke='%23a98642' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--slow:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+button,a,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.lcvyok [data-do=katilim],body.notyok [data-do=not]{display:none!important}
+#demo{position:fixed;z-index:60;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);font:500 12px/1 var(--gf);padding:6px 11px;border-radius:99px;background:var(--rozet,rgb(255 255 255/.72));color:var(--rozeti,#333);pointer-events:none;white-space:nowrap}
+.kose{position:fixed;z-index:55;top:max(10px,env(safe-area-inset-top));min-height:44px;border:0;border-radius:99px;background:var(--kose,rgb(255 255 255/.85));color:var(--kosei,#333);font:600 14px/1 var(--gf)}
+#ozetBtn{right:12px;padding:0 16px}
+#mute{left:12px;width:44px;display:grid;place-items:center}
+#mute i{width:3px;height:14px;background:currentColor;border-radius:2px;grid-area:1/1;transform:translateX(calc((var(--n) - 1) * 6px)) scaleY(.3)}
+#mute.on i{animation:eq 1s calc(var(--n) * -.3s) ease-in-out infinite alternate}
+@keyframes eq{to{transform:translateX(calc((var(--n) - 1) * 6px)) scaleY(1)}}
+.kose:focus-visible,[data-do]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+dialog.ek{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:none;max-height:88dvh;padding:0;border:0;border-radius:24px 24px 0 0;
+  background:var(--yz);color:var(--yzi);font-family:var(--gf);overflow:auto;box-shadow:0 -20px 60px rgb(0 0 0/.4)}
+dialog.ek[open]{animation:ekac .6s var(--slow)}
+@keyframes ekac{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+dialog.ek::backdrop{background:rgb(0 0 0/.5)}
+.ek .ic{padding:22px 22px max(24px,env(safe-area-inset-bottom));display:grid;gap:18px}
+.ek header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ek h2{margin:0;font:400 32px/1.1 var(--bf);color:var(--yzi)}
+.ek h3{margin:0 0 8px;font:600 17px/1.3 var(--gf)}
+.ek p{margin:0;font-size:16px;line-height:1.5}
+.ek .x{width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--yzi) 9%,transparent);font-size:24px;line-height:1;cursor:pointer;color:inherit;flex:none}
+.ek .say{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;background:var(--vurgu);color:var(--vurgui);text-align:center;padding:16px 6px 14px}
+.ek .say b{display:block;font:400 34px/1.05 var(--bf);font-variant-numeric:tabular-nums}
+.ek .say span{font-size:13.5px;opacity:.9}
+.ek .say.bitti{display:block;padding:18px;font-size:18px}
+.ek ol{list-style:none;margin:0;padding:0;display:grid}
+.ek ol li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--yzi) 16%,transparent);font-size:17px;line-height:1.35}
+.ek ol li b{font-weight:600;font-variant-numeric:tabular-nums}
+.ek form{display:grid;gap:16px}
+.ek label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.ek input:not([type=radio]),.ek textarea{width:100%;font:400 17px/1.4 var(--gf);color:var(--yzi);background:color-mix(in srgb,var(--yzi) 6%,var(--yz));border:1px solid color-mix(in srgb,var(--yzi) 28%,transparent);border-radius:12px;padding:12px 14px;min-height:48px}
+.ek input:focus,.ek textarea:focus{outline:2px solid var(--vurgu);outline-offset:1px}
+.ek .sec{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
+.ek .sec label{position:relative;cursor:pointer}
+.ek .sec input{position:absolute;opacity:0}
+.ek .sec span{display:grid;place-items:center;min-height:54px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--yzi) 28%,transparent);font-size:17px;text-align:center}
+.ek .sec input:checked+span{background:var(--vurgu);border-color:var(--vurgu);color:var(--vurgui)}
+.ek .sec input:focus-visible+span{outline:2px solid var(--yzi);outline-offset:2px}
+.ek .kac{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:600}
+.ek .kac div{display:flex;align-items:center;gap:6px}
+.ek .kac button{width:46px;height:46px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--yzi) 35%,transparent);background:none;font-size:22px;color:inherit;cursor:pointer}
+.ek .kac output{min-width:36px;text-align:center;font-size:21px}
+.ek .yolla{min-height:54px;border:0;border-radius:14px;background:var(--vurgu);color:var(--vurgui);font:600 18px/1 var(--gf);cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.ek button:focus-visible,.ek a:focus-visible{outline:2px solid var(--yzi);outline-offset:2px}
+.ek .kvkk{font-size:13.5px;opacity:.75}
+.ek .yolla:disabled{opacity:.6;cursor:default}
+.ek [hidden]{display:none!important}
+
+/* özet: bütün bilgi tek ekranda */
+#ozet .oz-ad{font:400 clamp(30px,9vw,42px)/1.1 var(--bf);text-align:center;overflow-wrap:anywhere}
+#ozet .oz{text-align:center;display:grid;gap:4px}#ozet .oz b{font-weight:600}
+#ozet .fam{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}#ozet .fam small{display:block;font-size:14px;opacity:.75}
+#ozet .fam p:has(small:empty):has(span:empty){display:none}
+#ozet .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ozet .btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 12px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--yzi) 28%,transparent);background:none;font:600 16px/1.1 var(--gf);text-decoration:none;cursor:pointer}
+#ozet .btn svg{width:20px;height:20px;flex:none}#ozet .btn.lcv{grid-column:1/-1;background:var(--vurgu);color:var(--vurgui);border-color:var(--vurgu)}
+#defter .nlist{display:grid;gap:0}#defter .note{padding:14px 0;border-top:1px solid color-mix(in srgb,var(--yzi) 16%,transparent)}#defter .who{font-weight:600;font-size:15px}#defter time{font-size:13px;opacity:.65;margin-left:8px}
+#defter .hp{position:absolute;left:-9999px}#nmsg:empty,#ekMsg:empty{display:none}
+@media (min-width:700px){dialog.ek{inset:0;margin:auto;height:fit-content;border-radius:22px}}
+.card{position:fixed;inset:0;z-index:-1;pointer-events:none}#names,#introNames{font-family:var(--bf)}
+body{overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+main section{position:fixed;display:grid;gap:8px;justify-items:center;align-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}main section.var{opacity:1;visibility:visible;transition:opacity .8s var(--gec,.5s)}
+section p,section h1,section h2{margin:0;text-wrap:balance}h1,h2{font-family:var(--bf);font-weight:400;overflow-wrap:anywhere}main [data-bos]{display:none}
+main button{border:0;background:none;font-weight:700;min-height:46px;padding:0 14px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}main .ana{text-decoration:none;padding:0 26px;min-height:54px}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}.iki small{display:block;font-size:.9em}.iki b{font-family:var(--bf);font-weight:400;font-size:1.25em;line-height:1.25}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}li{display:grid;grid-template-columns:auto 1fr;gap:14px;text-align:left;align-items:baseline}li b{font-family:var(--bf);font-weight:400;font-size:1.35em}
+nav{position:fixed;z-index:6;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:8px}nav button{border:0;background:none;font-weight:700;font-size:18px;min-height:52px;padding:0 14px}#open{padding:0 26px}#ger{visibility:hidden;position:absolute;left:0}#ger.var{visibility:visible}#selam{margin:0}
+:root{--bf:"Marcellus",serif;--gf:"Alegreya Sans",sans-serif;--yz:#f6f3e8;--yzi:#143534;--vurgu:#b8486b;--vurgui:#fff;--rozet:rgb(255 255 255/.16);--rozeti:#fff;--kose:rgb(246 243 232/.9);--kosei:#143534}
+body{background:#0f3a3c;color:#fbf6e6;font:500 20px/1.4 var(--gf)}canvas{position:fixed;inset:0;width:100%;height:100%}#us{pointer-events:none}main,nav{pointer-events:none}main button,nav button{pointer-events:auto}
+main section{left:28px;right:28px;top:52dvh;bottom:15dvh;align-content:start;--gec:.9s}h1,h2{font-size:clamp(33px,10vw,56px);line-height:1.12}#names{font-size:clamp(42px,12.6vw,72px)}body.uzun #names,body.uzun h1{font-size:clamp(30px,8.6vw,52px)}.s5{top:44dvh;bottom:auto}ol{gap:10px;font-size:21px}
+main .ana,#open{background:#fbf6e6;color:#143534;border-radius:99px}
+@media (max-height:700px){body{font-size:18px}main section{top:51dvh;gap:4px}h1,h2{font-size:30px}#names{font-size:38px}.s5{top:46dvh}ol{gap:5px;font-size:18px}}
+@media (min-width:900px) and (min-aspect-ratio:5/4){main section{left:52vw;right:6vw;top:0;bottom:12dvh;align-content:center}.s5{top:0;bottom:12dvh}nav{left:52vw;right:6vw}#names{font-size:min(6vw,15dvh)}}
+</style>
+</head>
+<body>
+<audio id="music" preload="auto" loop></audio>
+<div id="demo">Örnek önizleme</div>
+<button id="mute" class="kose" type="button" aria-label="Müziği kapat" hidden><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></button>
+<button id="ozetBtn" class="kose" type="button" data-do="ozet">Tarih ve yer</button>
+<div class="card" aria-hidden="true"></div>
+<canvas id="su" aria-hidden="true"></canvas><canvas id="us" aria-hidden="true"></canvas>
+<main>
+  <section class="s0"><p id="introKick" data-v="kick"></p><h1 id="introNames" data-sig data-v="isimler"></h1></section>
+  <section class="s1"><p data-v="kick"></p><h2 id="names"><span data-v="n1"></span> <i>&amp;</i> <span data-v="n2"></span></h2><p id="introSub" data-v="sub"></p></section>
+  <section class="s2"><div class="iki"><p><small data-v="a1"></small><b data-v="a1k"></b></p><p><small data-v="a2"></small><b data-v="a2k"></b></p></div></section>
+  <section class="s3"><h2 data-v="tarih"></h2><p><span data-v="hafta"></span>, saat <span data-v="saat"></span></p><button type="button" data-do="takvim">Takvime ekle</button></section>
+  <section class="s4"><h2 data-v="mekan"></h2><p data-v="adres"></p><button type="button" data-do="harita">Yol tarifi</button></section>
+  <section class="s5"><ol></ol></section>
+  <section class="s6"><h2>Bizimle misiniz?</h2><button class="ana" type="button" data-do="katilim">Katılımı bildirin</button><button type="button" data-do="not">Not yazın</button></section>
+</main>
+<nav><button type="button" id="ger">Geri</button><button type="button" id="open"></button></nav>
+<dialog class="ek" id="ozet" aria-label="Tarih ve yer"><div class="ic">
+  <header><h3 data-v="kick"></h3><button class="x" type="button" aria-label="Kapat">×</button></header>
+  <p class="oz-ad" data-v="isimler"></p>
+  <div class="oz"><p><b data-v="tarihgun"></b></p><p>Saat <span data-v="saat"></span></p></div>
+  <div class="oz"><p><b data-v="mekan"></b></p><p data-v="adres"></p></div>
+  <div class="fam" id="fam"></div>
+  <div class="acts">
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Yol tarifi</a>
+    <a class="btn" id="calBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Takvime ekle</a>
+    <button class="btn" id="notesBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg>Not yaz</button>
+  </div>
+</div></dialog>
+<dialog class="ek" id="defter" aria-label="Dilekler"><div class="ic">
+  <header><h2>Dilekler</h2><button class="x" type="button" aria-label="Kapat">×</button></header>
+  <form id="nform" novalidate>
+    <label for="nname">Adınız<input id="nname" maxlength="40" autocomplete="name"></label>
+    <label for="ntext">Notunuz<textarea id="ntext" maxlength="500" rows="3"></textarea></label>
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="nmsg" role="status"></p>
+    <button class="yolla" id="nsend" type="submit">Notu gönder</button>
+  </form>
+  <div class="nlist" id="nlist"></div>
+</div></dialog>
+<script>
+{
+/* ===================== ÖRNEK BİLGİLER (vitrin) =====================
+   Müşterinin gerçek davetiyesinde bu blok doldurulur, #demo rozeti silinir,
+   notesUrl'e Apps Script adresi, music'e şarkı dosyası yazılır. */
+const DEF = {
+  tur: "dugun",                              // nisan | soz | dugun | kina
+  n1: "Elif", n2: "Kerem",
+  date: new Date(2027, 5, 12, 19, 0),        // yıl, ay (0 = Ocak), gün, saat, dakika
+  hours: 3,
+  families: [
+    ["Yılmaz Ailesi", "Ahmet & Ayşe"],
+    ["Demir Ailesi", "Mehmet & Fatma"]
+  ],
+  venue: "Zeytinlik Bahçe",
+  addr: "Çiçekli Sokak No:7, Urla / İzmir",
+  mapUrl: "",
+  sub: "Bu mutlu günümüzde sizi de aramızda görmek isteriz",
+  music: "",                                 // ör. "muzik/sarki.mp3"
+  notesUrl: "demo"                           // "demo": örnek notlar yalnız bu ekranda kalır
+};
+/* ================================================================== */
+const TUR = {
+  nisan: { ad: "Nişan", kick: "Nişan davetiyesi", card: "Nişanımıza davetlisiniz" },
+  soz:   { ad: "Söz", kick: "Söz davetiyesi", card: "Söz törenimize davetlisiniz" },
+  dugun: { ad: "Düğün", kick: "Düğün davetiyesi", card: "Düğünümüze davetlisiniz" },
+  kina:  { ad: "Kına", kick: "Kına gecesi davetiyesi", card: "Kına gecemize davetlisiniz" }
+};
+const C = { ...DEF, families: DEF.families.map(f => [...f]) };
+function apply(o){
+  if (!o || typeof o !== "object") return;
+  const g = k => typeof o[k] === "string" ? o[k].trim().slice(0, 140) : "";
+  C.tur = TUR[o.tur] ? o.tur : DEF.tur;
+  C.n1 = g("n1") || DEF.n1; C.n2 = g("n2") || DEF.n2;
+  const t = /^(\d{4})-(\d{2})-(\d{2})$/.exec(g("tarih")), h = /^(\d{1,2}):(\d{2})$/.exec(g("saat")), dd = DEF.date;
+  C.date = new Date(t ? +t[1] : dd.getFullYear(), t ? t[2] - 1 : dd.getMonth(), t ? +t[3] : dd.getDate(), h ? +h[1] : dd.getHours(), h ? +h[2] : dd.getMinutes());
+  C.families = [1, 2].map(i => { const a = g("a" + i), k = g("a" + i + "k"); return a || k ? [a, k] : [...DEF.families[i - 1]]; });
+  C.venue = g("mekan") || DEF.venue; C.addr = g("adres") || DEF.addr;
+  const m = g("harita"); C.mapUrl = /^https:\/\//.test(m) ? m : "";
+  C.sub = g("mesaj") || DEF.sub;
+}
+if (new URLSearchParams(location.search).get("mekan") === null) DEF.venue = C.venue = "Gölet Bahçe";
+const QS = new URLSearchParams(location.search);
+if ([...QS.keys()].length) apply(Object.fromEntries(QS));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const DAY = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const p2 = n => String(n).padStart(2, "0"), buyuk = s => String(s).toLocaleUpperCase("tr");
+const ical = t => t.getFullYear() + p2(t.getMonth() + 1) + p2(t.getDate()) + "T" + p2(t.getHours()) + p2(t.getMinutes()) + "00";
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HAZIR = QS.has("ac");
+const kis = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), yum = x => { x = kis(x); return x * x * (3 - 2 * x); }, ara = (a, b, k) => a + (b - a) * k;
+const TOHUM = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+/* tema kancaları: ciz = bilgi değişti, ac(sessiz) = ilk dokunuş, program = [{s,t}] */
+const TEMA = { ciz(){}, ac(){}, program(){} };
+let opened = false, PROG = [];
+const V = () => { const d = C.date, T = TUR[C.tur], b = s => buyuk([...s][0] || ""); return {
+  n1: C.n1, n2: C.n2, isimler: `${C.n1} & ${C.n2}`, bas1: b(C.n1), bas2: b(C.n2), kick: T.card, tur: T.ad, sub: C.sub,
+  gun: d.getDate(), gun2: p2(d.getDate()), ay: MON[d.getMonth()], ay2: p2(d.getMonth() + 1), yil: d.getFullYear(), hafta: DAY[d.getDay()],
+  saat: p2(d.getHours()) + "." + p2(d.getMinutes()), tarih: `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`, tarihgun: `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, ${DAY[d.getDay()]}`,
+  mekan: C.venue, adres: C.addr, a1: C.families[0][0], a1k: C.families[0][1], a2: C.families[1][0], a2k: C.families[1][1] }; };
+function paint(){
+  const v = V(), d = C.date;
+  $$("[data-v]").forEach(e => { const x = v[e.dataset.v]; e.textContent = x; e.toggleAttribute("data-bos", x === ""); });
+  $("#fam").innerHTML = C.families.map(f => `<p><small>${esc(f[0])}</small><span>${esc(f[1])}</span></p>`).join("");
+  document.body.classList.toggle("uzun", [...(C.n1 + C.n2)].length > 14);
+  document.title = `${C.n1} & ${C.n2} · ${v.tur} davetiyesi`;
+  const q = encodeURIComponent(`${C.venue}, ${C.addr}`);
+  $("#mapBtn").href = C.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
+  const end = new Date(d.getTime() + C.hours * 36e5);
+  $("#calBtn").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${C.n1} & ${C.n2} ${v.tur}`)}&dates=${ical(d)}/${ical(end)}&location=${q}&ctz=Europe/Istanbul`;
+  $("#ntext").placeholder = `${C.n1} ve ${C.n2} için dileklerinizi yazın…`;
+  window.ZARF = C;
+  if (window.ZARF_EK) window.ZARF_EK();
+  TEMA.ciz(v);
+  sigdir();
+}
+/* [data-sig]: tek satırlık yazı kutusuna sığana kadar küçülür */
+function sigdir(){
+  $$("[data-sig]").forEach(n => {
+    n.style.fontSize = "";
+    if (n.clientWidth && n.scrollWidth > n.clientWidth + 1) n.style.fontSize = Math.floor(parseFloat(getComputedStyle(n).fontSize) * n.clientWidth / n.scrollWidth * .98) + "px";
+  });
+}
+function open(quiet){
+  if (opened) return;
+  opened = true;
+  if (quiet !== true) startMusic();
+  document.body.classList.add("open");
+  TEMA.ac(quiet === true || HAZIR);
+}
+/* ---- eylemler: sahnedeki her nesne data-do ile çağırır ---- */
+const EYLEM = {
+  ozet: () => $("#ozet").showModal(),
+  harita: () => $("#mapBtn").click(), takvim: () => $("#calBtn").click(),
+  katilim: () => { const b = $(".acts .lcv"); if (b) b.click(); }, program: () => { const b = $(".acts .prog"); if (b) b.click(); },
+  not: () => { $("#defter").showModal(); load(); }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-do]");
+  if (b){ e.stopPropagation(); EYLEM[b.dataset.do](); return; }
+  if (!opened && !e.target.closest("dialog,.kose")) open();
+});
+["ozet", "defter"].forEach(i => { const d = $("#" + i); d.querySelector(".x").onclick = () => d.close(); d.addEventListener("click", e => { if (e.target === d) d.close(); }); });
+$("#notesBtn").onclick = () => { $("#ozet").close(); EYLEM.not(); };
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-do]:not(button):not(a)")){ e.preventDefault(); EYLEM[e.target.dataset.do](); } });
+
+/* ---- müzik ---- */
+const music = $("#music"), muteBtn = $("#mute");
+let wantMusic = true, fadeT = null;
+function fadeTo(v, ms){
+  clearInterval(fadeT);
+  const v0 = music.volume, t0 = performance.now();
+  fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { music.volume = v0 + (v - v0) * k; } catch {} if (k >= 1){ clearInterval(fadeT); if (v === 0) music.pause(); } }, 50);
+}
+function setBtn(on){ muteBtn.classList.toggle("on", on); muteBtn.setAttribute("aria-label", on ? "Müziği kapat" : "Müziği aç"); }
+if (C.music) music.src = C.music;
+function startMusic(){
+  if (!C.music) return;
+  muteBtn.hidden = false; try { music.volume = 0; } catch {}
+  music.play().then(() => { setBtn(true); fadeTo(.6, 3000); }).catch(() => { setBtn(false); addEventListener("click", () => { if (wantMusic && music.paused) startMusic(); }, { once: true }); });
+}
+muteBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  if (music.paused || !muteBtn.classList.contains("on")){ wantMusic = true; music.play().then(() => { setBtn(true); fadeTo(.6, 1200); }).catch(() => {}); }
+  else { wantMusic = false; setBtn(false); fadeTo(0, 700); }
+});
+document.addEventListener("visibilitychange", () => {
+  if (!opened || !C.music) return;
+  if (document.hidden) music.pause(); else if (wantMusic) music.play().then(() => setBtn(true)).catch(() => setBtn(false));
+});
+
+/* ---- notlar ---- */
+const API = window.NOTES_URL || C.notesUrl;
+const DEMO = API === "demo";
+const DEMO_NOTES = [
+  { ad: "Zeynep", not: "Bir ömür boyu mutluluklar dileriz, iyi ki birbirinizi bulmuşsunuz!", t: Date.now() - 864e5 },
+  { ad: "Can & Deniz", not: "O gün orada olmak için sabırsızlanıyoruz.", t: Date.now() - 1728e5 },
+  { ad: "Hale Teyze", not: "Allah bir yastıkta kocatsın yavrularım.", t: Date.now() - 2592e5 }
+];
+const msg = $("#nmsg"); let notes = DEMO ? DEMO_NOTES.slice() : [];
+document.body.classList.toggle("notyok", !API); $("#notesBtn").hidden = !API;
+try { $("#nname").value = localStorage.getItem("nname") || ""; } catch {}
+const fmt = t => { const x = new Date(t); return isNaN(x) ? "" : `${x.getDate()} ${MON[x.getMonth()]} ${x.getFullYear()}`; };
+function render(){ $("#nlist").innerHTML = notes.length ? notes.map(n => `<article class="note"><p>${esc(n.not)}</p><span class="who">${esc(n.ad)}</span><time>${fmt(n.t)}</time></article>`).join("") : "<p>İlk notu siz bırakın.</p>"; }
+async function load(){
+  render();
+  if (!API || DEMO) return;
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const j = await (await fetch(API + (API.includes("?") ? "&" : "?") + "t=" + Date.now(), { signal: ctl.signal })).json();
+    if (!j.ok) throw 0;
+    notes = (j.notes || []).filter(n => n && n.ad && n.not); render();
+  } catch { if (!notes.length) $("#nlist").innerHTML = "<p>Notlar şu an yüklenemedi, biraz sonra tekrar deneyin.</p>"; }
+  finally { clearTimeout(tm); }
+}
+$("#nform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const ad = $("#nname").value.trim(), not = $("#ntext").value.trim();
+  if (!ad){ msg.textContent = "Lütfen adınızı yazın."; $("#nname").focus(); return; }
+  if (!not){ msg.textContent = "Notunuz boş görünüyor."; $("#ntext").focus(); return; }
+  const btn = $("#nsend"); btn.disabled = true; msg.textContent = "Gönderiliyor…";
+  try {
+    if (!DEMO){ const j = await (await fetch(API, { method: "POST", body: JSON.stringify({ ad, not, hp: $("#hp").value }) })).json(); if (!j.ok) throw 0; }
+    try { localStorage.setItem("nname", ad); } catch {}
+    notes = [{ ad, not, t: Date.now() }, ...notes]; render(); $("#ntext").value = "";
+    msg.textContent = DEMO ? "Teşekkürler! Bu bir önizleme: notunuz yalnızca sizin ekranınızda görünür." : "Teşekkürler, notunuz eklendi.";
+  } catch { msg.textContent = "Gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin."; }
+  finally { btn.disabled = false; }
+});
+
+/* ===================== TEMA ===================== */
+const AC_YAZI = "Suya dokunun", ILERI_YAZI = "Sonraki nilüfer";
+const BOL = $$("main section"), SON = BOL.length - 1, GN = () => innerWidth >= 900 && innerWidth / innerHeight >= 1.25; let adim = 0;
+function git(n, hizli){ n = kis(n, 0, SON); const o = adim; adim = n; BOL.forEach((b, i) => { b.classList.toggle("var", i === n); b.inert = i !== n; }); $("#ger").classList.toggle("var", opened && n > 1); $("#open").textContent = !opened ? AC_YAZI : n === SON ? "Baştan" : ILERI_YAZI; gecis(o, n, !!hizli); sigdir(); }
+const ileri = () => { if (kilit()) return; opened ? git(adim === SON ? 1 : adim + 1) : open(); }, geri = () => { if (!kilit() && adim > 1) git(adim - 1); };
+$("#open").onclick = e => { e.stopPropagation(); ileri(); }; $("#ger").onclick = e => { e.stopPropagation(); geri(); };
+{ let tk = 0; addEventListener("wheel", e => { if (e.target.closest("dialog") || Math.abs(e.deltaY) < 8) return; const n = performance.now(); if (n - tk < 900) return; tk = n; e.deltaY > 0 ? ileri() : geri(); }, { passive: true }); addEventListener("keydown", e => { if ($("dialog[open]")) return; if (/Right|Down/.test(e.key)) ileri(); if (/Left|Up/.test(e.key)) geri(); }); }
+const surme = () => { let p = null; addEventListener("pointerdown", e => { p = e.target.closest("dialog,button") ? null : [e.clientX, e.clientY]; }); addEventListener("pointerup", e => { if (!p || !opened) return; const x = p[0] - e.clientX, y = p[1] - e.clientY, d = Math.abs(x) > Math.abs(y) ? x : y; p = null; if (Math.abs(d) > 45) d > 0 ? ileri() : geri(); }); };
+TEMA.ac = s => git(1, s); TEMA.program = L => { $("main ol").innerHTML = L.map(q => `<li><b>${esc(q.s)}</b><span>${esc(q.t)}</span></li>`).join(""); if (typeof programDegisti === "function") programDegisti(L); };
+const su = $("#su"), gl = su.getContext("webgl", { antialias: false, alpha: false, preserveDrawingBuffer: true }), us = $("#us"), g = us.getContext("2d"), alt = document.createElement("canvas"), x = alt.getContext("2d"); let W, H, D, G, son = 0, U = {}, kw, kh, A, B, HB, kam = 0, hk = 0, KY = [], ac = [], YP = [], dip; const TAU = 6.2832;
+{ const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; }, p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, "attribute vec2 a;varying vec2 u;void main(){u=a*vec2(.5,-.5)+.5;gl_Position=vec4(a,0.,1.);}")); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 u;uniform sampler2D A,B;uniform vec2 R,N;uniform float t,k;
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float s(vec2 v){return texture2D(B,v).r;}
+float kos(vec2 p){float v=0.;for(int i=0;i<3;i++){p+=vec2(sin(p.y*1.3+t*.5),cos(p.x*1.1-t*.4))*.55;float q=1.-abs(sin(p.x+sin(p.y*.9+t*.3)));v+=q*q*q*q;p=p.yx*1.33;}return v*.33;}
+void main(){vec2 e=1./N,d=vec2(s(u+vec2(e.x,0.))-s(u-vec2(e.x,0.)),s(u+vec2(0.,e.y))-s(u-vec2(0.,e.y)));vec2 p=u*R/R.y*7.+vec2(0.,k*7.);d+=(vec2(n(p*1.6+t*.35),n(p*1.6+9.-t*.3))-.5)*.016;vec3 c=texture2D(A,u+d*.32).rgb;float q=kos(p*.85+d*7.);c+=vec3(.30,.52,.44)*q*.42;float sp=pow(clamp(dot(normalize(vec3(-d*9.,1.)),normalize(vec3(.45,-.55,.72))),0.,1.),26.);c+=vec3(.9,1.,.94)*sp*.32;c+=(d.x-d.y)*.55*vec3(.7,.95,.9);vec2 w=u-.5;c*=1.-dot(w,w)*.55;gl_FragColor=vec4(c,1.);}`)); gl.linkProgram(p); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, "a"); gl.vertexAttribPointer(gl.getAttribLocation(p, "a"), 2, gl.FLOAT, false, 0, 0); ["A", "B", "R", "N", "t", "k"].forEach(k => U[k] = gl.getUniformLocation(p, k)); [0, 1].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); }); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); }
+const yer = i => G ? [W * .27, H * .5 + i * H] : [W / 2, H * ((i === 5 ? .235 : .28) - (H < 700 ? .03 : 0)) + i * H], NR = () => G ? Math.min(H * .36, W * .19) : Math.min(W * .34, H * (H < 700 ? .172 : .19));
+function boy(){ W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, 2); G = GN(); const q = Math.min(D, Math.sqrt(9e5 / (W * H))); su.width = W * q; su.height = H * q; us.width = W * D; us.height = H * D; alt.width = W * .75; alt.height = H * .75; kw = Math.round(W / 5); kh = Math.round(H / 5); A = new Float32Array(kw * kh); B = new Float32Array(kw * kh); HB = new Uint8Array(kw * kh * 4); const r = TOHUM(8); YP = []; for (let i = 0; i <= SON; i++){ const [X, Y] = yer(i), R = NR(); [[-.62, .62, .62], [.72, .5, .54], [.5, -.72, .46], [-.78, -.46, .4]].forEach(([a, b, s]) => YP.push({ x: X + a * R * 1.12, y: Y + b * R * 1.12, r: R * s, a: r() * TAU, f: r() * 9, t: r() })); const n = G ? 7 : 4; for (let k = 0; k < n; k++){ const kx = G ? (r() < .35 ? r() * .08 : .93 + r() * .1) : (r() < .5 ? -.02 : 1.02); YP.push({ x: kx * W, y: i * H + H * (.1 + .86 * (k + r() * .6) / n), r: 26 + r() * 40, a: r() * TAU, f: r() * 9, t: r(), c: r() > .74 }); } }
+  dip = document.createElement("canvas"); dip.width = W * .5; dip.height = H * .5; const c = dip.getContext("2d"); c.scale(.5, .5); const m = c.createLinearGradient(0, 0, W, H); m.addColorStop(0, "#175452"); m.addColorStop(.5, "#0f4042"); m.addColorStop(1, "#0b2f36"); c.fillStyle = m; c.fillRect(0, 0, W, H); for (let i = 0; i < W * H / 2600; i++){ const X = r() * W, Y = r() * H, R = 5 + r() * 18; c.fillStyle = ["rgba(30,92,86,.32)", "rgba(9,38,44,.34)", "rgba(66,112,92,.20)"][r() * 3 | 0]; c.beginPath(); c.ellipse(X, Y, R, R * .75, r() * 3, 0, TAU); c.fill(); }
+  if (!KY.length) KY = [0, 1].map(i => ({ n: Array.from({ length: 16 }, (_, k) => [W / 2, H * .6 + k * 9]), a: -1.5, h: 60, f: i * 3, l: TOHUM(i * 9 + 2) })); }
+/* koi: baş hedefi izler, gövde zincir gibi gelir */
+function koi(k, i, dt, t){ const R = NR(), [nx, ny0] = yer(adim), ny = ny0 - kam * H, o = t * .55 + i * Math.PI; let hx, hy; if (parmak[2] > 0){ hx = parmak[0] + Math.cos(t * 1.7 + i * 3) * 34; hy = parmak[1] + Math.sin(t * 1.7 + i * 3) * 34; } else { hx = nx + Math.cos(o) * R * (G ? 1.7 : 1.35); hy = ny + (G ? 0 : R * 1.15) + Math.sin(o) * R * (G ? 1.3 : 2.1); } const [bx, by] = k.n[0], dx = hx - bx, dy = hy - by, u = Math.hypot(dx, dy); let f = Math.atan2(dy, dx) - k.a; f = Math.atan2(Math.sin(f), Math.cos(f)); k.a += kis(f, -2.6 * dt, 2.6 * dt) + Math.sin(t * 6 + k.f) * .012; k.h += (kis(u * 1.1, 45, 330) - k.h) * dt * 2; k.n[0] = [bx + Math.cos(k.a) * k.h * dt, by + Math.sin(k.a) * k.h * dt]; const L = Math.min(9.5, R * .078); for (let j = 1; j < 16; j++){ const [px, py] = k.n[j - 1], [qx, qy] = k.n[j], d = Math.hypot(qx - px, qy - py) || 1; k.n[j] = [px + (qx - px) / d * L, py + (qy - py) / d * L]; }
+  const s = L / 9.5, W2 = [5, 9, 11.5, 12.6, 13, 12.6, 11.8, 10.6, 9.2, 7.7, 6.2, 4.8, 3.6, 2.8, 2.4, 2.2].map(q => q * s), N = k.n.map(([X, Y], j) => { const a = k.n[Math.max(0, j - 1)], b = k.n[Math.min(15, j + 1)], q = Math.atan2(a[1] - b[1], a[0] - b[0]) + 1.5708, w = Math.sin(t * 7 + k.f - j * .42) * j * .16 * s; return [X + Math.cos(q) * w, Y + Math.sin(q) * w, q]; }); const kn = (j, y) => [N[j][0] + Math.cos(N[j][2]) * W2[j] * y, N[j][1] + Math.sin(N[j][2]) * W2[j] * y];
+  const govdeYol = () => { x.beginPath(); const [ax, ay, aq] = N[0]; x.moveTo(ax + Math.sin(aq) * 7 * s, ay - Math.cos(aq) * 7 * s); for (let j = 0; j < 16; j++) x.lineTo(...kn(j, 1)); for (let j = 15; j >= 0; j--) x.lineTo(...kn(j, -1)); x.closePath(); }; x.save(); x.translate(5, 9); govdeYol(); x.fillStyle = "rgba(3,22,26,.32)"; x.fill(); x.restore(); const renk = i ? ["#fdf0dc", "#1d2a30"] : ["#fff6ec", "#e2542b"];
+  const yuzgec = (j, y, b, a) => { const [X, Y, q] = N[j]; x.save(); x.translate(...kn(j, y * .8)); x.rotate(q + (y > 0 ? 0 : Math.PI)); x.scale(1, y); x.rotate(a + Math.sin(t * 4 + k.f) * .16); x.fillStyle = i ? "rgba(255,240,220,.62)" : "rgba(255,210,190,.66)"; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(b * .7, -b * .34, b, b * .22); x.quadraticCurveTo(b * .55, b * .62, 0, b * .3); x.fill(); x.restore(); }; [1, -1].forEach(y => { yuzgec(4, y, 25 * s, .35); yuzgec(9, y, 14 * s, .5); }); const [tx, ty, tq] = N[15], sw = Math.sin(t * 7 + k.f - 6) * .5; x.save(); x.translate(tx, ty); x.rotate(tq + sw); x.fillStyle = i ? "rgba(255,240,220,.7)" : "rgba(255,190,165,.74)"; x.beginPath(); x.moveTo(-2.4 * s, 0); x.quadraticCurveTo(-13 * s, 14 * s, -12 * s, 36 * s); x.quadraticCurveTo(-3 * s, 22 * s, 0, 18 * s); x.quadraticCurveTo(3 * s, 22 * s, 12 * s, 36 * s); x.quadraticCurveTo(13 * s, 14 * s, 2.4 * s, 0); x.fill(); x.restore();
+  govdeYol(); x.fillStyle = renk[0]; x.fill(); x.save(); govdeYol(); x.clip(); x.fillStyle = renk[1]; (i ? [[1, 3], [5, 6], [8, 5], [11, 5]] : [[1.4, 8], [6, 10], [10.5, 7]]).forEach(([j, b], z) => { const q = Math.floor(j), [X, Y, a] = N[q]; x.beginPath(); x.ellipse(X + Math.cos(a) * (z % 2 ? 4 : -4) * s, Y + Math.sin(a) * (z % 2 ? 4 : -4) * s, b * 1.05 * s, b * 1.5 * s, a, 0, TAU); x.fill(); }); if (i){ x.fillStyle = "#e2542b"; const [X, Y, a] = N[7]; x.beginPath(); x.ellipse(X, Y, 8 * s, 11 * s, a, 0, TAU); x.fill(); } x.strokeStyle = "rgba(255,255,255,.28)"; x.lineWidth = 4 * s; x.beginPath(); for (let j = 1; j < 13; j++) x.lineTo(N[j][0], N[j][1]); x.stroke(); x.restore(); x.fillStyle = "#16181b"; [1, -1].forEach(y => { const [X, Y] = kn(0, y * .95); x.beginPath(); x.arc(X, Y, 1.7 * s, 0, TAU); x.fill(); }); }
+function yaprak(X, Y, r, a, t){ g.save(); g.translate(X, Y); g.save(); g.translate(r * .08, r * .13); g.fillStyle = "rgba(3,20,24,.34)"; g.beginPath(); g.arc(0, 0, r, a + .2, a + TAU - .2); g.lineTo(0, 0); g.fill(); g.restore(); const q = g.createRadialGradient(-r * .25, -r * .3, r * .1, 0, 0, r); const T = t > .5 ? ["#8fbf72", "#4f8e55", "#2f6b48"] : ["#a4c97c", "#5f9a58", "#3a7650"]; q.addColorStop(0, T[0]); q.addColorStop(.6, T[1]); q.addColorStop(1, T[2]); g.fillStyle = q; g.beginPath(); g.moveTo(0, 0); for (let i = 0; i <= 40; i++){ const b = a + .17 + (TAU - .34) * i / 40, R = r * (1 + Math.sin(i * 1.3 + t * 9) * .012); g.lineTo(Math.cos(b) * R, Math.sin(b) * R); } g.closePath(); g.fill(); g.strokeStyle = "rgba(214,236,170,.5)"; g.lineWidth = Math.max(1, r * .022); g.stroke(); g.strokeStyle = "rgba(216,238,176,.38)"; g.lineWidth = Math.max(.7, r * .012); g.beginPath(); for (let i = 1; i < 14; i++){ const b = a + .17 + (TAU - .34) * i / 14; g.moveTo(0, 0); g.lineTo(Math.cos(b) * r * .72, Math.sin(b) * r * .72); g.lineTo(Math.cos(b - .11) * r * .95, Math.sin(b - .11) * r * .95); g.moveTo(Math.cos(b) * r * .72, Math.sin(b) * r * .72); g.lineTo(Math.cos(b + .11) * r * .95, Math.sin(b + .11) * r * .95); } g.stroke(); g.restore(); }
+function nilufer(X, Y, R, k, dn){ if (k > .5){ g.fillStyle = "rgba(3,20,24,.26)"; g.beginPath(); g.ellipse(X + R * .07, Y + R * .12, R * .84 * k, R * .84 * k, 0, 0, TAU); g.fill(); } [[12, 1, 0], [11, .84, .26], [9, .66, .1], [7, .47, .35]].forEach(([n, m, o], z) => { const q = yum(kis(k * 1.75 - z * .2)), L = R * m * ara(.36 - z * .03, 1, q), w = R * m * ara(.13, .2, q) * (1 + z * .12); for (let i = 0; i < n; i++){ g.save(); g.translate(X, Y); g.rotate(o + dn + i * TAU / n); const c = g.createLinearGradient(0, 0, L, 0); c.addColorStop(0, "#fff3dc"); c.addColorStop(.35, z < 2 ? "#fbd3d8" : "#fde6e2"); c.addColorStop(1, ["#dc6d92", "#e685a3", "#f0a5b9", "#f6bfcb"][z]); g.fillStyle = c; g.strokeStyle = "rgba(150,45,85,.35)"; g.lineWidth = Math.max(.7, R * .006); g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(L * .3, -w * 1.25, L * .78, -w * 1.02, L, 0); g.bezierCurveTo(L * .78, w * 1.02, L * .3, w * 1.25, 0, 0); g.fill(); g.stroke(); g.strokeStyle = "rgba(190,80,115,.24)"; g.beginPath(); [-.4, 0, .4].forEach(v => { g.moveTo(L * .3, w * v * .7); g.quadraticCurveTo(L * .62, w * v * 1.1, L * .92, w * v * .12); }); g.stroke(); g.fillStyle = "rgba(255,255,255,.24)"; g.beginPath(); g.ellipse(L * .56, -w * .42, L * .24, w * .16, 0, 0, TAU); g.fill(); g.restore(); } }); const q = kis(k * 2 - 1); if (q > 0){ for (let i = 0; i < 34; i++){ const a = i * 2.4, m = R * (.1 + (i % 3) * .035) * q; g.strokeStyle = "#e0a02c"; g.lineWidth = R * .013; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + Math.cos(a) * m, Y + Math.sin(a) * m); g.stroke(); g.fillStyle = "#ffcf58"; g.beginPath(); g.arc(X + Math.cos(a) * m, Y + Math.sin(a) * m, R * .017, 0, TAU); g.fill(); } g.fillStyle = "#f5c84a"; g.beginPath(); g.arc(X, Y, R * .072 * q, 0, TAU); g.fill(); g.fillStyle = "#b7862a"; for (let i = 0; i < 7; i++){ g.beginPath(); g.arc(X + Math.cos(i * .9) * R * .042 * q, Y + Math.sin(i * .9) * R * .042 * q, R * .009, 0, TAU); g.fill(); } } }
+const parmak = [0, 0, 0], vur = (X, Y, g0 = 1, r = 2) => { const i = Math.round(X / W * kw), j = Math.round(Y / H * kh); for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (a * a + b * b <= r * r && i + a > 0 && j + b > 0 && i + a < kw - 1 && j + b < kh - 1) A[(j + b) * kw + i + a] -= g0; };
+const kilit = () => Math.abs(hk - kam) > .5; function gecis(o, n, h){ hk = n; if (h){ kam = n; ac[n] = 1; } }
+function kare(ms){ requestAnimationFrame(kare); if (document.hidden || !W) return; const dt = Math.min(.034, (ms - son) / 1000 || .016), t = ms / 1000 * (RM ? .6 : 1); son = ms; const f = hk - kam; kam += f * Math.min(1, dt * 2.6); if (Math.abs(f) < .0006) kam = hk; parmak[2] -= dt; for (let i = 0; i <= SON; i++) ac[i] = kis((ac[i] || 0) + (i === adim && opened && Math.abs(f) < .35 ? dt * .8 : i === 0 && !opened ? 0 : i === adim ? 0 : -dt * .6)); if (!opened) ac[0] = .3 + Math.sin(t * 1.2) * .03;
+  if (Math.random() < dt * .5) vur(Math.random() * W, Math.random() * H, .5, 1); for (let j = 1; j < kh - 1; j++) for (let i = 1, p = j * kw + 1; i < kw - 1; i++, p++) B[p] = ((A[p - 1] + A[p + 1] + A[p - kw] + A[p + kw]) * .5 - B[p]) * .982; [A, B] = [B, A]; for (let p = 0; p < A.length; p++){ const v = 128 + A[p] * 90; HB[p * 4] = v < 0 ? 0 : v > 255 ? 255 : v; }
+  x.setTransform(.75, 0, 0, .75, 0, 0); const dy = -((kam * H) % H); x.drawImage(dip, 0, dy, W, H); x.save(); x.translate(0, 2 * H + dy); x.scale(1, -1); x.drawImage(dip, 0, 0, W, H); x.restore(); KY.forEach((k, i) => koi(k, i, dt, t)); KY.forEach(k => { if (Math.random() < dt * 5) vur(k.n[0][0], k.n[0][1], .22, 1); });
+  gl.viewport(0, 0, su.width, su.height); gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, alt); gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, kw, kh, 0, gl.RGBA, gl.UNSIGNED_BYTE, HB); gl.uniform2f(U.R, W, H); gl.uniform2f(U.N, kw, kh); gl.uniform1f(U.t, t); gl.uniform1f(U.k, kam); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); const oy = kam * H, dal = (X, Y) => { const i = Math.round(X / W * kw), j = Math.round(Y / H * kh); if (i < 2 || j < 2 || i > kw - 3 || j > kh - 3) return [0, 0]; const p = j * kw + i; return [(A[p - 2] - A[p + 2]) * 9, (A[p - 2 * kw] - A[p + 2 * kw]) * 9]; }; YP.forEach(p => { const Y = p.y - oy; if (Y < -p.r * 1.3 || Y > H + p.r * 1.3) return; const [a, b] = dal(p.x, Y), sx = Math.sin(t * .5 + p.f) * 2.5 + a, sy = Math.cos(t * .43 + p.f) * 2.5 + b; yaprak(p.x + sx, Y + sy, p.r, p.a + Math.sin(t * .3 + p.f) * .05, p.t); if (p.c) nilufer(p.x + sx, Y + sy, p.r * .62, .95, p.f); }); for (let i = 0; i <= SON; i++){ const [X, Y0] = yer(i), Y = Y0 - oy; if (Y < -H * .4 || Y > H * 1.4) continue; const [a, b] = dal(X, Y); nilufer(X + a + Math.sin(t * .6 + i) * 2, Y + b + Math.cos(t * .5 + i) * 2, NR(), ac[i], Math.sin(t * .2 + i) * .06); } }
+addEventListener("pointermove", e => { if (e.target.closest("dialog,button")) return; parmak[0] = e.clientX; parmak[1] = e.clientY; parmak[2] = 2.2; vur(e.clientX, e.clientY, .16, 1); }, { passive: true }); addEventListener("pointerdown", e => { if (e.target.closest("dialog,button")) return; parmak[0] = e.clientX; parmak[1] = e.clientY; parmak[2] = 2.6; vur(e.clientX, e.clientY, 1.5, 2); }); surme();
+TEMA.ciz = () => { if (!W){ boy(); git(0, true); requestAnimationFrame(kare); } }; addEventListener("resize", boy);
+
+paint();
+if (document.fonts) document.fonts.ready.then(() => paint());
+addEventListener("resize", sigdir);
+/* katılım ve program ek.js'ten gelir */
+addEventListener("DOMContentLoaded", () => {
+  document.body.classList.toggle("lcvyok", !$(".acts .lcv"));
+  const ol = $("#ekPr ol"), oku = () => { PROG = [...ol.children].map(l => ({ s: l.children[0].textContent, t: l.children[1].textContent })); TEMA.program(PROG); };
+  if (ol){ new MutationObserver(oku).observe(ol, { childList: true }); oku(); }
+});
+addEventListener("message", e => {
+  const m = e.data;
+  if (!m || typeof m !== "object" || e.source !== parent) return;
+  if (m.type === "zarf:set"){
+    apply(m.data);
+    if (opened) document.body.classList.add("live");
+    paint();
+    if (!opened && m.open) open(true);
+  } else if (m.type === "zarf:open") open(true);
+});
+if (HAZIR) { document.body.classList.add("live"); open(true); }
+if (parent !== window) parent.postMessage({ type: "zarf:ready" }, "*");
+}
+</script>
+<script src="ek.js"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ateşböcekleri · Örnek davetiye</title>
+<meta name="description" content="Ateşböcekleri · etkileşimli dijital davetiye şablonu (örnek bilgilerle)">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='25' cy='34' r='15' fill='none' stroke='%23c9a24e' stroke-width='5'/%3E%3Ccircle cx='40' cy='30' r='15' fill='none' stroke='%23a98642' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Comfortaa:wght@700&family=Alegreya+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--slow:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+button,a,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.lcvyok [data-do=katilim],body.notyok [data-do=not]{display:none!important}
+#demo{position:fixed;z-index:60;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);font:500 12px/1 var(--gf);padding:6px 11px;border-radius:99px;background:var(--rozet,rgb(255 255 255/.72));color:var(--rozeti,#333);pointer-events:none;white-space:nowrap}
+.kose{position:fixed;z-index:55;top:max(10px,env(safe-area-inset-top));min-height:44px;border:0;border-radius:99px;background:var(--kose,rgb(255 255 255/.85));color:var(--kosei,#333);font:600 14px/1 var(--gf)}
+#ozetBtn{right:12px;padding:0 16px}
+#mute{left:12px;width:44px;display:grid;place-items:center}
+#mute i{width:3px;height:14px;background:currentColor;border-radius:2px;grid-area:1/1;transform:translateX(calc((var(--n) - 1) * 6px)) scaleY(.3)}
+#mute.on i{animation:eq 1s calc(var(--n) * -.3s) ease-in-out infinite alternate}
+@keyframes eq{to{transform:translateX(calc((var(--n) - 1) * 6px)) scaleY(1)}}
+.kose:focus-visible,[data-do]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+dialog.ek{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:none;max-height:88dvh;padding:0;border:0;border-radius:24px 24px 0 0;
+  background:var(--yz);color:var(--yzi);font-family:var(--gf);overflow:auto;box-shadow:0 -20px 60px rgb(0 0 0/.4)}
+dialog.ek[open]{animation:ekac .6s var(--slow)}
+@keyframes ekac{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+dialog.ek::backdrop{background:rgb(0 0 0/.5)}
+.ek .ic{padding:22px 22px max(24px,env(safe-area-inset-bottom));display:grid;gap:18px}
+.ek header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ek h2{margin:0;font:400 32px/1.1 var(--bf);color:var(--yzi)}
+.ek h3{margin:0 0 8px;font:600 17px/1.3 var(--gf)}
+.ek p{margin:0;font-size:16px;line-height:1.5}
+.ek .x{width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--yzi) 9%,transparent);font-size:24px;line-height:1;cursor:pointer;color:inherit;flex:none}
+.ek .say{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;background:var(--vurgu);color:var(--vurgui);text-align:center;padding:16px 6px 14px}
+.ek .say b{display:block;font:400 34px/1.05 var(--bf);font-variant-numeric:tabular-nums}
+.ek .say span{font-size:13.5px;opacity:.9}
+.ek .say.bitti{display:block;padding:18px;font-size:18px}
+.ek ol{list-style:none;margin:0;padding:0;display:grid}
+.ek ol li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--yzi) 16%,transparent);font-size:17px;line-height:1.35}
+.ek ol li b{font-weight:600;font-variant-numeric:tabular-nums}
+.ek form{display:grid;gap:16px}
+.ek label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.ek input:not([type=radio]),.ek textarea{width:100%;font:400 17px/1.4 var(--gf);color:var(--yzi);background:color-mix(in srgb,var(--yzi) 6%,var(--yz));border:1px solid color-mix(in srgb,var(--yzi) 28%,transparent);border-radius:12px;padding:12px 14px;min-height:48px}
+.ek input:focus,.ek textarea:focus{outline:2px solid var(--vurgu);outline-offset:1px}
+.ek .sec{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
+.ek .sec label{position:relative;cursor:pointer}
+.ek .sec input{position:absolute;opacity:0}
+.ek .sec span{display:grid;place-items:center;min-height:54px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--yzi) 28%,transparent);font-size:17px;text-align:center}
+.ek .sec input:checked+span{background:var(--vurgu);border-color:var(--vurgu);color:var(--vurgui)}
+.ek .sec input:focus-visible+span{outline:2px solid var(--yzi);outline-offset:2px}
+.ek .kac{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:600}
+.ek .kac div{display:flex;align-items:center;gap:6px}
+.ek .kac button{width:46px;height:46px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--yzi) 35%,transparent);background:none;font-size:22px;color:inherit;cursor:pointer}
+.ek .kac output{min-width:36px;text-align:center;font-size:21px}
+.ek .yolla{min-height:54px;border:0;border-radius:14px;background:var(--vurgu);color:var(--vurgui);font:600 18px/1 var(--gf);cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.ek button:focus-visible,.ek a:focus-visible{outline:2px solid var(--yzi);outline-offset:2px}
+.ek .kvkk{font-size:13.5px;opacity:.75}
+.ek .yolla:disabled{opacity:.6;cursor:default}
+.ek [hidden]{display:none!important}
+
+/* özet: bütün bilgi tek ekranda */
+#ozet .oz-ad{font:400 clamp(30px,9vw,42px)/1.1 var(--bf);text-align:center;overflow-wrap:anywhere}
+#ozet .oz{text-align:center;display:grid;gap:4px}#ozet .oz b{font-weight:600}
+#ozet .fam{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}#ozet .fam small{display:block;font-size:14px;opacity:.75}
+#ozet .fam p:has(small:empty):has(span:empty){display:none}
+#ozet .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ozet .btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 12px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--yzi) 28%,transparent);background:none;font:600 16px/1.1 var(--gf);text-decoration:none;cursor:pointer}
+#ozet .btn svg{width:20px;height:20px;flex:none}#ozet .btn.lcv{grid-column:1/-1;background:var(--vurgu);color:var(--vurgui);border-color:var(--vurgu)}
+#defter .nlist{display:grid;gap:0}#defter .note{padding:14px 0;border-top:1px solid color-mix(in srgb,var(--yzi) 16%,transparent)}#defter .who{font-weight:600;font-size:15px}#defter time{font-size:13px;opacity:.65;margin-left:8px}
+#defter .hp{position:absolute;left:-9999px}#nmsg:empty,#ekMsg:empty{display:none}
+@media (min-width:700px){dialog.ek{inset:0;margin:auto;height:fit-content;border-radius:22px}}
+.card{position:fixed;inset:0;z-index:-1;pointer-events:none}#names,#introNames{font-family:var(--bf)}
+body{overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+main section{position:fixed;display:grid;gap:8px;justify-items:center;align-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}main section.var{opacity:1;visibility:visible;transition:opacity .8s var(--gec,.5s)}
+section p,section h1,section h2{margin:0;text-wrap:balance}h1,h2{font-family:var(--bf);font-weight:400;overflow-wrap:anywhere}main [data-bos]{display:none}
+main button{border:0;background:none;font-weight:700;min-height:46px;padding:0 14px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}main .ana{text-decoration:none;padding:0 26px;min-height:54px}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}.iki small{display:block;font-size:.9em}.iki b{font-family:var(--bf);font-weight:400;font-size:1.25em;line-height:1.25}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}li{display:grid;grid-template-columns:auto 1fr;gap:14px;text-align:left;align-items:baseline}li b{font-family:var(--bf);font-weight:400;font-size:1.35em}
+nav{position:fixed;z-index:6;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:8px}nav button{border:0;background:none;font-weight:700;font-size:18px;min-height:52px;padding:0 14px}#open{padding:0 26px}#ger{visibility:hidden;position:absolute;left:0}#ger.var{visibility:visible}#selam{margin:0}
+:root{--bf:"Fraunces",serif;--gf:"Alegreya Sans",sans-serif;--yz:#13233a;--yzi:#f6ecd0;--vurgu:#ffd56b;--vurgui:#13233a;--rozet:rgb(255 255 255/.12);--rozeti:#f6ecd0;--kose:rgb(20 38 60/.8);--kosei:#f6ecd0}
+body{background:#0d1b2e;color:#f6ecd0;font:500 20px/1.4 var(--gf)}#ag{position:fixed;inset:0;width:100%;height:100%}
+main section{left:26px;right:26px;top:48dvh;bottom:26dvh;align-content:start}h1,h2{font-size:clamp(29px,8.4vw,44px);line-height:1.15;color:#ffe7a6}.s0{top:12dvh;bottom:auto}.s1 h2{color:transparent;font-size:12px;height:0;overflow:hidden}.s1{top:58dvh}.s3 h2{font-size:30px}
+.s5{top:14dvh;bottom:30dvh;align-content:center}ol{gap:18px;font-size:22px}li b{color:#ffe7a6}main .ana{background:#ffd56b;color:#13233a;border-radius:99px}#open{background:#ffd56b;color:#13233a;border-radius:99px}.iki b{color:#ffe7a6}
+@media (max-height:700px){body{font-size:18px}main section{top:47dvh;gap:4px}.s1{top:57dvh}h1,h2{font-size:27px}ol{gap:9px;font-size:19px}}
+@media (min-width:900px) and (min-aspect-ratio:5/4){main section{left:26vw;right:26vw;top:52dvh;bottom:auto}.s0{left:50vw;right:5vw;top:30dvh}.s0 h1{font-size:min(5vw,12dvh)}.s1{top:60dvh}.s5{top:20dvh;bottom:auto}}
+</style>
+</head>
+<body>
+<audio id="music" preload="auto" loop></audio>
+<div id="demo">Örnek önizleme</div>
+<button id="mute" class="kose" type="button" aria-label="Müziği kapat" hidden><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></button>
+<button id="ozetBtn" class="kose" type="button" data-do="ozet">Tarih ve yer</button>
+<div class="card" aria-hidden="true"></div>
+<canvas id="ag" aria-hidden="true"></canvas>
+<main>
+  <section class="s0"><p id="introKick" data-v="kick"></p><h1 id="introNames" data-sig data-v="isimler"></h1></section>
+  <section class="s1"><p data-v="kick"></p><h2 id="names"><span data-v="n1"></span> <i>&amp;</i> <span data-v="n2"></span></h2><p id="introSub" data-v="sub"></p></section>
+  <section class="s2"><div class="iki"><p><small data-v="a1"></small><b data-v="a1k"></b></p><p><small data-v="a2"></small><b data-v="a2k"></b></p></div></section>
+  <section class="s3"><h2 data-v="tarih"></h2><p><span data-v="hafta"></span>, saat <span data-v="saat"></span></p><button type="button" data-do="takvim">Takvime ekle</button></section>
+  <section class="s4"><h2 data-v="mekan"></h2><p data-v="adres"></p><button type="button" data-do="harita">Yol tarifi</button></section>
+  <section class="s5"><ol></ol></section>
+  <section class="s6"><h2>O gece bizimle olun</h2><button class="ana" type="button" data-do="katilim">Geliyorum</button><button type="button" data-do="not">Not yazın</button></section>
+</main>
+<nav><button type="button" id="ger">Geri</button><button type="button" id="open"></button></nav>
+<dialog class="ek" id="ozet" aria-label="Tarih ve yer"><div class="ic">
+  <header><h3 data-v="kick"></h3><button class="x" type="button" aria-label="Kapat">×</button></header>
+  <p class="oz-ad" data-v="isimler"></p>
+  <div class="oz"><p><b data-v="tarihgun"></b></p><p>Saat <span data-v="saat"></span></p></div>
+  <div class="oz"><p><b data-v="mekan"></b></p><p data-v="adres"></p></div>
+  <div class="fam" id="fam"></div>
+  <div class="acts">
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Yol tarifi</a>
+    <a class="btn" id="calBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Takvime ekle</a>
+    <button class="btn" id="notesBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg>Not yaz</button>
+  </div>
+</div></dialog>
+<dialog class="ek" id="defter" aria-label="Dilekler"><div class="ic">
+  <header><h2>Dilekler</h2><button class="x" type="button" aria-label="Kapat">×</button></header>
+  <form id="nform" novalidate>
+    <label for="nname">Adınız<input id="nname" maxlength="40" autocomplete="name"></label>
+    <label for="ntext">Notunuz<textarea id="ntext" maxlength="500" rows="3"></textarea></label>
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="nmsg" role="status"></p>
+    <button class="yolla" id="nsend" type="submit">Notu gönder</button>
+  </form>
+  <div class="nlist" id="nlist"></div>
+</div></dialog>
+<script>
+{
+/* ===================== ÖRNEK BİLGİLER (vitrin) =====================
+   Müşterinin gerçek davetiyesinde bu blok doldurulur, #demo rozeti silinir,
+   notesUrl'e Apps Script adresi, music'e şarkı dosyası yazılır. */
+const DEF = {
+  tur: "dugun",                              // nisan | soz | dugun | kina
+  n1: "Elif", n2: "Kerem",
+  date: new Date(2027, 5, 12, 19, 0),        // yıl, ay (0 = Ocak), gün, saat, dakika
+  hours: 3,
+  families: [
+    ["Yılmaz Ailesi", "Ahmet & Ayşe"],
+    ["Demir Ailesi", "Mehmet & Fatma"]
+  ],
+  venue: "Zeytinlik Bahçe",
+  addr: "Çiçekli Sokak No:7, Urla / İzmir",
+  mapUrl: "",
+  sub: "Bu mutlu günümüzde sizi de aramızda görmek isteriz",
+  music: "",                                 // ör. "muzik/sarki.mp3"
+  notesUrl: "demo"                           // "demo": örnek notlar yalnız bu ekranda kalır
+};
+/* ================================================================== */
+const TUR = {
+  nisan: { ad: "Nişan", kick: "Nişan davetiyesi", card: "Nişanımıza davetlisiniz" },
+  soz:   { ad: "Söz", kick: "Söz davetiyesi", card: "Söz törenimize davetlisiniz" },
+  dugun: { ad: "Düğün", kick: "Düğün davetiyesi", card: "Düğünümüze davetlisiniz" },
+  kina:  { ad: "Kına", kick: "Kına gecesi davetiyesi", card: "Kına gecemize davetlisiniz" }
+};
+const C = { ...DEF, families: DEF.families.map(f => [...f]) };
+function apply(o){
+  if (!o || typeof o !== "object") return;
+  const g = k => typeof o[k] === "string" ? o[k].trim().slice(0, 140) : "";
+  C.tur = TUR[o.tur] ? o.tur : DEF.tur;
+  C.n1 = g("n1") || DEF.n1; C.n2 = g("n2") || DEF.n2;
+  const t = /^(\d{4})-(\d{2})-(\d{2})$/.exec(g("tarih")), h = /^(\d{1,2}):(\d{2})$/.exec(g("saat")), dd = DEF.date;
+  C.date = new Date(t ? +t[1] : dd.getFullYear(), t ? t[2] - 1 : dd.getMonth(), t ? +t[3] : dd.getDate(), h ? +h[1] : dd.getHours(), h ? +h[2] : dd.getMinutes());
+  C.families = [1, 2].map(i => { const a = g("a" + i), k = g("a" + i + "k"); return a || k ? [a, k] : [...DEF.families[i - 1]]; });
+  C.venue = g("mekan") || DEF.venue; C.addr = g("adres") || DEF.addr;
+  const m = g("harita"); C.mapUrl = /^https:\/\//.test(m) ? m : "";
+  C.sub = g("mesaj") || DEF.sub;
+}
+if (new URLSearchParams(location.search).get("mekan") === null) DEF.venue = C.venue = "Dere Kenarı";
+const QS = new URLSearchParams(location.search);
+if ([...QS.keys()].length) apply(Object.fromEntries(QS));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const DAY = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const p2 = n => String(n).padStart(2, "0"), buyuk = s => String(s).toLocaleUpperCase("tr");
+const ical = t => t.getFullYear() + p2(t.getMonth() + 1) + p2(t.getDate()) + "T" + p2(t.getHours()) + p2(t.getMinutes()) + "00";
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HAZIR = QS.has("ac");
+const kis = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), yum = x => { x = kis(x); return x * x * (3 - 2 * x); }, ara = (a, b, k) => a + (b - a) * k;
+const TOHUM = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+/* tema kancaları: ciz = bilgi değişti, ac(sessiz) = ilk dokunuş, program = [{s,t}] */
+const TEMA = { ciz(){}, ac(){}, program(){} };
+let opened = false, PROG = [];
+const V = () => { const d = C.date, T = TUR[C.tur], b = s => buyuk([...s][0] || ""); return {
+  n1: C.n1, n2: C.n2, isimler: `${C.n1} & ${C.n2}`, bas1: b(C.n1), bas2: b(C.n2), kick: T.card, tur: T.ad, sub: C.sub,
+  gun: d.getDate(), gun2: p2(d.getDate()), ay: MON[d.getMonth()], ay2: p2(d.getMonth() + 1), yil: d.getFullYear(), hafta: DAY[d.getDay()],
+  saat: p2(d.getHours()) + "." + p2(d.getMinutes()), tarih: `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`, tarihgun: `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, ${DAY[d.getDay()]}`,
+  mekan: C.venue, adres: C.addr, a1: C.families[0][0], a1k: C.families[0][1], a2: C.families[1][0], a2k: C.families[1][1] }; };
+function paint(){
+  const v = V(), d = C.date;
+  $$("[data-v]").forEach(e => { const x = v[e.dataset.v]; e.textContent = x; e.toggleAttribute("data-bos", x === ""); });
+  $("#fam").innerHTML = C.families.map(f => `<p><small>${esc(f[0])}</small><span>${esc(f[1])}</span></p>`).join("");
+  document.body.classList.toggle("uzun", [...(C.n1 + C.n2)].length > 14);
+  document.title = `${C.n1} & ${C.n2} · ${v.tur} davetiyesi`;
+  const q = encodeURIComponent(`${C.venue}, ${C.addr}`);
+  $("#mapBtn").href = C.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
+  const end = new Date(d.getTime() + C.hours * 36e5);
+  $("#calBtn").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${C.n1} & ${C.n2} ${v.tur}`)}&dates=${ical(d)}/${ical(end)}&location=${q}&ctz=Europe/Istanbul`;
+  $("#ntext").placeholder = `${C.n1} ve ${C.n2} için dileklerinizi yazın…`;
+  window.ZARF = C;
+  if (window.ZARF_EK) window.ZARF_EK();
+  TEMA.ciz(v);
+  sigdir();
+}
+/* [data-sig]: tek satırlık yazı kutusuna sığana kadar küçülür */
+function sigdir(){
+  $$("[data-sig]").forEach(n => {
+    n.style.fontSize = "";
+    if (n.clientWidth && n.scrollWidth > n.clientWidth + 1) n.style.fontSize = Math.floor(parseFloat(getComputedStyle(n).fontSize) * n.clientWidth / n.scrollWidth * .98) + "px";
+  });
+}
+function open(quiet){
+  if (opened) return;
+  opened = true;
+  if (quiet !== true) startMusic();
+  document.body.classList.add("open");
+  TEMA.ac(quiet === true || HAZIR);
+}
+/* ---- eylemler: sahnedeki her nesne data-do ile çağırır ---- */
+const EYLEM = {
+  ozet: () => $("#ozet").showModal(),
+  harita: () => $("#mapBtn").click(), takvim: () => $("#calBtn").click(),
+  katilim: () => { const b = $(".acts .lcv"); if (b) b.click(); }, program: () => { const b = $(".acts .prog"); if (b) b.click(); },
+  not: () => { $("#defter").showModal(); load(); }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-do]");
+  if (b){ e.stopPropagation(); EYLEM[b.dataset.do](); return; }
+  if (!opened && !e.target.closest("dialog,.kose")) open();
+});
+["ozet", "defter"].forEach(i => { const d = $("#" + i); d.querySelector(".x").onclick = () => d.close(); d.addEventListener("click", e => { if (e.target === d) d.close(); }); });
+$("#notesBtn").onclick = () => { $("#ozet").close(); EYLEM.not(); };
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-do]:not(button):not(a)")){ e.preventDefault(); EYLEM[e.target.dataset.do](); } });
+
+/* ---- müzik ---- */
+const music = $("#music"), muteBtn = $("#mute");
+let wantMusic = true, fadeT = null;
+function fadeTo(v, ms){
+  clearInterval(fadeT);
+  const v0 = music.volume, t0 = performance.now();
+  fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { music.volume = v0 + (v - v0) * k; } catch {} if (k >= 1){ clearInterval(fadeT); if (v === 0) music.pause(); } }, 50);
+}
+function setBtn(on){ muteBtn.classList.toggle("on", on); muteBtn.setAttribute("aria-label", on ? "Müziği kapat" : "Müziği aç"); }
+if (C.music) music.src = C.music;
+function startMusic(){
+  if (!C.music) return;
+  muteBtn.hidden = false; try { music.volume = 0; } catch {}
+  music.play().then(() => { setBtn(true); fadeTo(.6, 3000); }).catch(() => { setBtn(false); addEventListener("click", () => { if (wantMusic && music.paused) startMusic(); }, { once: true }); });
+}
+muteBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  if (music.paused || !muteBtn.classList.contains("on")){ wantMusic = true; music.play().then(() => { setBtn(true); fadeTo(.6, 1200); }).catch(() => {}); }
+  else { wantMusic = false; setBtn(false); fadeTo(0, 700); }
+});
+document.addEventListener("visibilitychange", () => {
+  if (!opened || !C.music) return;
+  if (document.hidden) music.pause(); else if (wantMusic) music.play().then(() => setBtn(true)).catch(() => setBtn(false));
+});
+
+/* ---- notlar ---- */
+const API = window.NOTES_URL || C.notesUrl;
+const DEMO = API === "demo";
+const DEMO_NOTES = [
+  { ad: "Zeynep", not: "Bir ömür boyu mutluluklar dileriz, iyi ki birbirinizi bulmuşsunuz!", t: Date.now() - 864e5 },
+  { ad: "Can & Deniz", not: "O gün orada olmak için sabırsızlanıyoruz.", t: Date.now() - 1728e5 },
+  { ad: "Hale Teyze", not: "Allah bir yastıkta kocatsın yavrularım.", t: Date.now() - 2592e5 }
+];
+const msg = $("#nmsg"); let notes = DEMO ? DEMO_NOTES.slice() : [];
+document.body.classList.toggle("notyok", !API); $("#notesBtn").hidden = !API;
+try { $("#nname").value = localStorage.getItem("nname") || ""; } catch {}
+const fmt = t => { const x = new Date(t); return isNaN(x) ? "" : `${x.getDate()} ${MON[x.getMonth()]} ${x.getFullYear()}`; };
+function render(){ $("#nlist").innerHTML = notes.length ? notes.map(n => `<article class="note"><p>${esc(n.not)}</p><span class="who">${esc(n.ad)}</span><time>${fmt(n.t)}</time></article>`).join("") : "<p>İlk notu siz bırakın.</p>"; }
+async function load(){
+  render();
+  if (!API || DEMO) return;
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const j = await (await fetch(API + (API.includes("?") ? "&" : "?") + "t=" + Date.now(), { signal: ctl.signal })).json();
+    if (!j.ok) throw 0;
+    notes = (j.notes || []).filter(n => n && n.ad && n.not); render();
+  } catch { if (!notes.length) $("#nlist").innerHTML = "<p>Notlar şu an yüklenemedi, biraz sonra tekrar deneyin.</p>"; }
+  finally { clearTimeout(tm); }
+}
+$("#nform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const ad = $("#nname").value.trim(), not = $("#ntext").value.trim();
+  if (!ad){ msg.textContent = "Lütfen adınızı yazın."; $("#nname").focus(); return; }
+  if (!not){ msg.textContent = "Notunuz boş görünüyor."; $("#ntext").focus(); return; }
+  const btn = $("#nsend"); btn.disabled = true; msg.textContent = "Gönderiliyor…";
+  try {
+    if (!DEMO){ const j = await (await fetch(API, { method: "POST", body: JSON.stringify({ ad, not, hp: $("#hp").value }) })).json(); if (!j.ok) throw 0; }
+    try { localStorage.setItem("nname", ad); } catch {}
+    notes = [{ ad, not, t: Date.now() }, ...notes]; render(); $("#ntext").value = "";
+    msg.textContent = DEMO ? "Teşekkürler! Bu bir önizleme: notunuz yalnızca sizin ekranınızda görünür." : "Teşekkürler, notunuz eklendi.";
+  } catch { msg.textContent = "Gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin."; }
+  finally { btn.disabled = false; }
+});
+
+/* ===================== TEMA ===================== */
+const AC_YAZI = "Kapağı açın", ILERI_YAZI = "Işığı dağıtın";
+const BOL = $$("main section"), SON = BOL.length - 1, GN = () => innerWidth >= 900 && innerWidth / innerHeight >= 1.25; let adim = 0;
+function git(n, hizli){ n = kis(n, 0, SON); const o = adim; adim = n; BOL.forEach((b, i) => { b.classList.toggle("var", i === n); b.inert = i !== n; }); $("#ger").classList.toggle("var", opened && n > 1); $("#open").textContent = !opened ? AC_YAZI : n === SON ? "Baştan" : ILERI_YAZI; gecis(o, n, !!hizli); sigdir(); }
+const ileri = () => { if (kilit()) return; opened ? git(adim === SON ? 1 : adim + 1) : open(); }, geri = () => { if (!kilit() && adim > 1) git(adim - 1); };
+$("#open").onclick = e => { e.stopPropagation(); ileri(); }; $("#ger").onclick = e => { e.stopPropagation(); geri(); };
+{ let tk = 0; addEventListener("wheel", e => { if (e.target.closest("dialog") || Math.abs(e.deltaY) < 8) return; const n = performance.now(); if (n - tk < 900) return; tk = n; e.deltaY > 0 ? ileri() : geri(); }, { passive: true }); addEventListener("keydown", e => { if ($("dialog[open]")) return; if (/Right|Down/.test(e.key)) ileri(); if (/Left|Up/.test(e.key)) geri(); }); }
+const surme = () => { let p = null; addEventListener("pointerdown", e => { p = e.target.closest("dialog,button") ? null : [e.clientX, e.clientY]; }); addEventListener("pointerup", e => { if (!p || !opened) return; const x = p[0] - e.clientX, y = p[1] - e.clientY, d = Math.abs(x) > Math.abs(y) ? x : y; p = null; if (Math.abs(d) > 45) d > 0 ? ileri() : geri(); }); };
+TEMA.ac = s => git(1, s); TEMA.program = L => { $("main ol").innerHTML = L.map(q => `<li><b>${esc(q.s)}</b><span>${esc(q.t)}</span></li>`).join(""); if (typeof programDegisti === "function") programDegisti(L); };
+const cv = $("#ag"), g = cv.getContext("2d"); let W, H, D, G, ar, on, P = [], son = 0, HD = [], kav = 0, kap = 0, dag = 0, ses = null; const TAU = 6.2832;
+const isik = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), q = x.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, "rgba(255,252,220,1)"); q.addColorStop(.1, "rgba(255,226,120,.95)"); q.addColorStop(.28, "rgba(220,214,90,.28)"); q.addColorStop(1, "rgba(180,200,70,0)"); x.fillStyle = q; x.fillRect(0, 0, 64, 64); return c; })();
+/* gece çayırı bir kez çizilir */
+function manzara(){ const mk = () => { const c = document.createElement("canvas"); c.width = W * D; c.height = H * D; const x = c.getContext("2d"); x.scale(D, D); return [c, x]; }, r = TOHUM(11); let [c, x] = mk(); const q = x.createLinearGradient(0, 0, 0, H); [[0, "#0a1428"], [.38, "#15304b"], [.62, "#2b5563"], [.74, "#4d7568"], [1, "#0d1f22"]].forEach(([a, b]) => q.addColorStop(a, b)); x.fillStyle = q; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < W * H / 3200; i++){ x.fillStyle = `rgba(255,250,230,${.15 + r() * .6})`; x.beginPath(); x.arc(r() * W, r() * r() * H * .62, .4 + r() * .9, 0, TAU); x.fill(); } const ax = W * (G ? .9 : .16), ay = H * (G ? .24 : .115), a = x.createRadialGradient(ax, ay, 0, ax, ay, H * .3); a.addColorStop(0, "rgba(255,244,205,.34)"); a.addColorStop(1, "rgba(255,244,205,0)"); x.fillStyle = a; x.fillRect(0, 0, W, H); x.fillStyle = "#fdf3cf"; x.beginPath(); x.arc(ax, ay, 20, .35, 4.36); x.arc(ax + 9.5, ay - 6.8, 18.4, 3.75, .96, true); x.fill();
+  const agac = (X, Y, h, renk) => { x.fillStyle = renk; x.strokeStyle = renk; x.lineWidth = h * .035; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + h * .02, Y - h * .3, X, Y - h * .6); x.stroke(); for (let i = 0; i < 46; i++){ const an = r() * TAU, m = Math.sqrt(r()) * h * .3; x.beginPath(); x.ellipse(X + Math.cos(an) * m * 1.05, Y - h * .68 + Math.sin(an) * m * .95, h * (.05 + r() * .06), h * (.04 + r() * .05), r() * 3, 0, TAU); x.fill(); } };
+  const tepe = (y, a, b, f) => { x.fillStyle = f; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 6) x.lineTo(i, y + Math.sin(i / b) * a + Math.sin(i / b * 2.7 + 2) * a * .3); x.lineTo(W, H); x.fill(); }; const n = Math.ceil(W / 60); for (let i = 0; i < n; i++) agac((i + r() * .8) * 62, H * .74 + r() * 8, 60 + r() * 60, "#2a5058"); tepe(H * .73, 7, 90, "#2a5058"); for (let i = 0; i < n / 2; i++){ const X = (i + r() * .8) * 130 - 20; agac(X, H * .8 + r() * 10, 120 + r() * 70, "#183840"); } tepe(H * .79, 9, 130, "#183840"); tepe(H * .85, 8, 160, "#10282d"); ar = c;
+  [on, x] = mk(); for (let i = 0; i < W * 1.5; i++){ const X = r() * W, h = 26 + r() * 74, e = (r() - .5) * 40, k = r(); x.strokeStyle = k > .6 ? "#143033" : k > .25 ? "#0c2226" : "#071519"; x.lineWidth = 1 + r() * 2; x.beginPath(); x.moveTo(X, H + 4); x.quadraticCurveTo(X, H - h * .5, X + e, H - h); x.stroke(); } for (let i = 0; i < W / 16; i++){ const X = r() * W, h = 50 + r() * 70, e = (r() - .5) * 26; x.strokeStyle = "#0a1d20"; x.lineWidth = 1.3; x.beginPath(); x.moveTo(X, H); x.quadraticCurveTo(X, H - h * .6, X + e, H - h); x.stroke(); for (let k = 0; k < 7; k++){ x.fillStyle = "rgba(150,180,170,.5)"; x.beginPath(); x.arc(X + e + Math.cos(k * .9) * 4, H - h + Math.sin(k * .9) * 3, 1.3, 0, TAU); x.fill(); } } }
+/* yazı ya da biçimden hedef noktalar */
+function nokta(ciz, N){ const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true }); x.fillStyle = x.strokeStyle = "#fff"; x.lineCap = x.lineJoin = "round"; x.textAlign = "center"; ciz(x); const d = x.getImageData(0, 0, W, H).data, o = [], r = TOHUM(3); let al = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 130) al++; const s = Math.max(1.6, Math.sqrt(al / N) * .985); let sat = 0; for (let j = 0; j < H; j += s * .87, sat++) for (let i = sat % 2 * s / 2; i < W; i += s) if (d[((j | 0) * W + (i | 0)) * 4 + 3] > 130) o.push([i + (r() - .5) * s * .35, j + (r() - .5) * s * .35]); for (let i = o.length - 1; i > 0; i--){ const j = r() * (i + 1) | 0; [o[i], o[j]] = [o[j], o[i]]; } return o.slice(0, N); }
+const font = (x, t, b, w, k = 700) => { x.font = `${k} ${b}px Comfortaa`; const m = x.measureText(t).width; if (m > w) x.font = `${k} ${b * w / m}px Comfortaa`; };
+const BIC = [null, v => x => { const w = W - 56; if (G){ const t = v.isimler; font(x, t, H * .29, W * .7); x.fillText(t, W / 2, H * .46); } else { font(x, v.n1, 104, w); x.fillText(v.n1, W / 2, H * .27); font(x, "&", 50, w); x.fillText("&", W / 2, H * .345); font(x, v.n2, 104, w); x.fillText(v.n2, W / 2, H * .47); } },
+  () => x => { const s = Math.min(W * .32, H * .15), X = W / 2, Y = H * .27; x.lineWidth = s * .075; [-1, 1].forEach(k => { x.beginPath(); x.arc(X + k * s * .42, Y + s * .1, s * .62, 0, TAU); x.stroke(); }); x.beginPath(); x.moveTo(X - s * .62, Y - s * .58); x.lineTo(X - s * .42, Y - s * .82); x.lineTo(X - s * .22, Y - s * .58); x.closePath(); x.stroke(); },
+  v => x => { font(x, v.gun2 + "." + v.ay2, 150, W - 56); if (G) font(x, v.gun2 + "." + v.ay2, H * .36, W * .6); x.fillText(v.gun2 + "." + v.ay2, W / 2, H * (G ? .42 : .36)); },
+  () => x => { const s = Math.min(W * .3, H * .17), X = W / 2, Y = H * .4; x.lineWidth = s * .06; x.beginPath(); x.moveTo(X - s, Y); x.lineTo(X - s, Y - s * .62); x.lineTo(X, Y - s * 1.35); x.lineTo(X + s, Y - s * .62); x.lineTo(X + s, Y); x.stroke(); x.beginPath(); x.moveTo(X - s * 1.2, Y - s * .48); x.lineTo(X, Y - s * 1.36); x.lineTo(X + s * 1.2, Y - s * .48); x.stroke(); x.beginPath(); x.moveTo(X - s * .26, Y); x.lineTo(X - s * .26, Y - s * .4); x.arc(X, Y - s * .4, s * .26, Math.PI, 0); x.lineTo(X + s * .26, Y); x.stroke(); x.fillRect(X - s * 1.15, Y, s * 2.3, s * .05); },
+  null, () => x => { const s = Math.min(W * .3, H * .15), X = W / 2, Y = H * .28; x.lineWidth = s * .1; x.beginPath(); for (let i = 0; i <= 60; i++){ const a = i / 60 * TAU; x.lineTo(X + s * .06 * 16 * Math.pow(Math.sin(a), 3), Y - s * .062 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))); } x.stroke(); }];
+const KV = () => ({ x: G ? W * .27 : W / 2, y: H * (G ? .84 : .8), s: Math.min(W * .34, H * .2) });
+function boy(){ W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, 2); G = GN(); cv.width = W * D; cv.height = H * D; manzara(); const N = G ? 2300 : 1350, r = TOHUM(5); if (!P.length) for (let i = 0; i < N; i++) P.push({ x: 0, y: 0, vx: 0, vy: 0, f: r() * 9, h: .5 + r(), b: r(), s: r() }); hedef(true); }
+function hedef(at){ const v = V(), k = KV(), b = BIC[adim], T = b ? nokta(b(v), P.length * (adim === 1 ? 1 : .7) | 0) : []; HD = T; P.forEach((p, i) => { p.t = T[i] || null; if (!p.t){ p.ox = p.s * W; p.oy = H * (.42 + .5 * p.b); } if (at === true){ if (adim === 0){ const a = p.f * 7, m = Math.sqrt(p.b) * k.s * .55; p.x = k.x + Math.cos(a) * m; p.y = k.y - k.s * .75 + Math.sin(a) * m * 1.1; } else if (p.t) [p.x, p.y] = p.t; else { p.x = p.ox; p.y = p.oy; } p.vx = p.vy = 0; } }); }
+const kilit = () => dag > .5; function gecis(o, n, h){ if (!W) return; dag = h ? 0 : 1; if (o === 0 && n) kap = h ? 1 : .001; hedef(h); if (!h) P.forEach(p => { const a = p.f * 5, q = o === 0 ? 260 : 170; p.vx += Math.cos(a) * q * p.h; p.vy += Math.sin(a) * q * p.h - (o === 0 ? 330 : 40); }); }
+function kavanoz(k, ark){ const { x, y, s } = k, w = s * .62, h = s * 1.5; g.save(); g.translate(x, y); if (ark){ const q = g.createRadialGradient(0, -h * .45, 0, 0, -h * .45, s * 1.5); q.addColorStop(0, `rgba(255,220,110,${adim ? .05 : .34})`); q.addColorStop(1, "rgba(255,220,110,0)"); g.fillStyle = q; g.fillRect(-s * 2, -h * 1.5, s * 4, h * 2.4); }
+  const yol = () => { g.beginPath(); g.moveTo(-w * .74, -h); g.quadraticCurveTo(-w * .74, -h * .93, -w * .95, -h * .86); g.quadraticCurveTo(-w * 1.08, -h * .8, -w * 1.08, -h * .7); g.lineTo(-w * 1.08, -h * .1); g.quadraticCurveTo(-w * 1.08, 0, -w * .9, 0); g.lineTo(w * .9, 0); g.quadraticCurveTo(w * 1.08, 0, w * 1.08, -h * .1); g.lineTo(w * 1.08, -h * .7); g.quadraticCurveTo(w * 1.08, -h * .8, w * .95, -h * .86); g.quadraticCurveTo(w * .74, -h * .93, w * .74, -h); }; yol(); if (ark){ g.closePath(); g.fillStyle = "rgba(190,225,225,.12)"; g.fill(); } else { g.strokeStyle = "rgba(220,240,235,.55)"; g.lineWidth = 2; g.stroke(); g.strokeStyle = "rgba(255,255,255,.4)"; g.lineWidth = 5; g.lineCap = "round"; g.beginPath(); g.moveTo(-w * .84, -h * .66); g.lineTo(-w * .84, -h * .22); g.stroke(); g.lineWidth = 2; g.beginPath(); g.moveTo(w * .88, -h * .7); g.lineTo(w * .88, -h * .4); g.stroke();
+    /* kapak */ const a = yum(kap); g.save(); g.translate(a * w * 2.1, -h - Math.sin(a * Math.PI) * s * .7 + a * h * .97); g.rotate(a * 1.35); const q = g.createLinearGradient(-w, 0, w, 0); [[0, "#6d5a2c"], [.3, "#e6cd84"], [.6, "#a98a45"], [1, "#5d4a22"]].forEach(([p, c]) => q.addColorStop(p, c)); g.fillStyle = q; g.beginPath(); g.roundRect(-w * .84, -s * .17, w * 1.68, s * .19, 4); g.fill(); g.strokeStyle = "rgba(60,45,15,.4)"; g.lineWidth = 1; for (let i = -9; i < 10; i++){ g.beginPath(); g.moveTo(w * i * .088, -s * .13); g.lineTo(w * i * .088, 0); g.stroke(); } g.restore();
+    /* ip ve etiket */ g.strokeStyle = "#c9a878"; g.lineWidth = 3; g.beginPath(); g.moveTo(-w * .8, -h * .92); g.quadraticCurveTo(0, -h * .87, w * .8, -h * .92); g.stroke(); g.save(); g.translate(w * .3, -h * .9); g.rotate(.14); g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, s * .14); g.stroke(); g.fillStyle = "#f3e4c2"; g.beginPath(); g.moveTo(-s * .17, s * .24); g.lineTo(0, s * .12); g.lineTo(s * .17, s * .24); g.lineTo(s * .17, s * .52); g.lineTo(-s * .17, s * .52); g.fill(); g.fillStyle = "#5b3d22"; const v = V(); g.textAlign = "center"; g.font = `600 ${s * .115}px Fraunces`; g.fillText(v.bas1 + " & " + v.bas2, 0, s * .4); g.restore(); } g.restore(); }
+let fx = -999, fy = -999; addEventListener("pointermove", e => { fx = e.clientX; fy = e.clientY; }, { passive: true }); addEventListener("pointerleave", () => fx = -999);
+function kare(ms){ requestAnimationFrame(kare); if (document.hidden || !W) return; const dt = Math.min(.034, (ms - son) / 1000 || .016), t = ms / 1000; son = ms; if (kap > 0 && kap < 1) kap = Math.min(1, kap + dt * 1.1); dag = Math.max(0, dag - dt * .75); g.setTransform(D, 0, 0, D, 0, 0); g.drawImage(ar, 0, 0, W, H); const k = KV(), jr = 1 - yum(kis((kap - .75) * 4)) ; const kg = opened ? kis(1.6 - kap * 1.6 + (adim < 1 ? 1 : 0)) : 1; if (kg > 0){ g.globalAlpha = kg; kavanoz(k, true); g.globalAlpha = 1; }
+  g.globalCompositeOperation = "lighter"; const top = 1 - dag, w = k.s * .52, h = k.s * 1.3, rk = RM ? .6 : 1; for (const p of P){ if (adim === 0){ p.vx += (Math.cos(t * p.h * 1.7 + p.f * 3) * 60 - p.vx * 1.4) * dt; p.vy += (Math.sin(t * p.h * 1.9 + p.f * 5) * 60 - p.vy * 1.4) * dt; p.x += p.vx * dt; p.y += p.vy * dt; const X = (p.x - k.x) / w, Y = (p.y - (k.y - k.s * .72)) / (h * .5), m = Math.hypot(X, Y); if (m > 1){ p.x -= X * w * (m - 1) / m; p.y -= Y * h * .5 * (m - 1) / m; p.vx *= -.4; p.vy *= -.4; } } else { const hx = p.t ? p.t[0] + Math.cos(t * p.h * 2 + p.f) * 1.3 : p.ox + Math.cos(t * p.h * .4 + p.f) * 46, hy = p.t ? p.t[1] + Math.sin(t * p.h * 2.3 + p.f) * 1.3 : p.oy + Math.sin(t * p.h * .5 + p.f * 2) * 36, c = p.t ? 26 * top * top : 2.2 * top; p.vx += ((hx - p.x) * c - p.vx * (2 + 6.5 * top)) * dt; p.vy += ((hy - p.y) * c - p.vy * (2 + 6.5 * top)) * dt; const dx = p.x - fx, dy = p.y - fy, m = dx * dx + dy * dy; if (m < 3600 && m > 1){ const f = (1 - m / 3600) * 1500 / Math.sqrt(m); p.vx += dx * f * dt; p.vy += dy * f * dt; } p.x += p.vx * dt * rk; p.y += p.vy * dt * rk; }
+    const y = p.t || adim === 0 ? .55 + .45 * Math.sin(t * (1 + p.h) + p.f * 4) : Math.pow(Math.max(0, Math.sin(t * p.h * .9 + p.f * 4)), 3); if (!p.t && adim && p.b < .72 && P.length > 400 && p.s > .35) continue; const s = adim === 0 ? (p.s > .9 ? 26 : 8) : p.t ? (p.s > .95 ? 19 : 8.6) : 16; if (adim === 0 && p.s < .62) continue; g.globalAlpha = .25 + .75 * y; g.drawImage(isik, p.x - s / 2, p.y - s / 2, s, s); }
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; if (kg > 0){ g.globalAlpha = kg; kavanoz(k, false); g.globalAlpha = 1; } g.save(); g.translate(0, 0); const e = Math.sin(t * .8) * .012 * rk; g.transform(1, 0, e, 1, -e * H, 0); g.drawImage(on, 0, 0, W, H); g.restore(); }
+surme(); let iz = ""; TEMA.ciz = v => { const k = JSON.stringify(v) + (document.fonts ? document.fonts.status : ""); if (!W){ boy(); git(0, true); requestAnimationFrame(kare); if (document.fonts) document.fonts.load("700 40px Comfortaa", "AağŞ1").then(() => hedef(true), () => {}); } else if (k !== iz) hedef(true); iz = k; }; addEventListener("resize", boy);
+
+paint();
+if (document.fonts) document.fonts.ready.then(() => paint());
+addEventListener("resize", sigdir);
+/* katılım ve program ek.js'ten gelir */
+addEventListener("DOMContentLoaded", () => {
+  document.body.classList.toggle("lcvyok", !$(".acts .lcv"));
+  const ol = $("#ekPr ol"), oku = () => { PROG = [...ol.children].map(l => ({ s: l.children[0].textContent, t: l.children[1].textContent })); TEMA.program(PROG); };
+  if (ol){ new MutationObserver(oku).observe(ol, { childList: true }); oku(); }
+});
+addEventListener("message", e => {
+  const m = e.data;
+  if (!m || typeof m !== "object" || e.source !== parent) return;
+  if (m.type === "zarf:set"){
+    apply(m.data);
+    if (opened) document.body.classList.add("live");
+    paint();
+    if (!opened && m.open) open(true);
+  } else if (m.type === "zarf:open") open(true);
+});
+if (HAZIR) { document.body.classList.add("live"); open(true); }
+if (parent !== window) parent.postMessage({ type: "zarf:ready" }, "*");
+}
+</script>
+<script src="ek.js"></script>
+</body>
+</html>
