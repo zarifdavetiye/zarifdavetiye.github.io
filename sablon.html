@@ -62,6 +62,20 @@ input::placeholder,textarea::placeholder{color:#a8a08c}
   form{order:3;margin-top:0}
   .pv .phone{width:min(300px,76vw)}
 }
+/* geniş ekran: önizleme ekran boyuna sığar; altını görmek için ayrıca kaydırmak gerekmez (--bos: telefon dışındaki yükseklik) */
+@media (min-width:901px) and (min-height:481px){
+  .pv{--bos:232px;top:76px;margin-top:-28px;padding:20px 16px 16px;gap:12px}
+  .pv .phone{width:clamp(180px,calc((100vh - var(--bos) - 22px)*.4621 + 22px),330px);width:clamp(180px,calc((100svh - var(--bos) - 22px)*.4621 + 22px),330px)}
+}
+@media (min-width:901px) and (min-height:481px) and (max-height:700px){
+  .pv{--bos:182px}
+  .pv small{display:none}
+}
+@media (min-width:1100px) and (min-height:481px) and (max-height:700px){
+  .pv{--bos:120px;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:16px;padding:16px}
+  .pv .tools{flex-direction:column}
+}
+@media (min-width:901px) and (max-height:480px){.pv{position:relative;top:0}}
 /* özet penceresi */
 dialog{width:min(560px,calc(100% - 28px));border:0;border-radius:24px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 40px 100px -20px rgb(0 0 0/.5)}
 dialog::backdrop{background:rgb(20 28 17/.6);backdrop-filter:blur(4px)}
