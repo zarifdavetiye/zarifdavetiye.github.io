@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Şablonu kişiselleştir · Zarif Davetiye</title>
+<meta name="theme-color" content="#1d2919">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='36' rx='4' fill='%232f4128'/%3E%3Cpath d='M8 17l24 18 24-18' fill='none' stroke='%23e5cd94' stroke-width='3'/%3E%3Ccircle cx='32' cy='35' r='7' fill='%23b8924a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start;padding:40px 0 90px}
+/* önizleme sütunu */
+.pv{position:sticky;top:84px;display:grid;justify-items:center;gap:16px;padding:34px 20px 26px;border-radius:28px;
+  background:radial-gradient(70% 60% at 50% 40%,#43593a,var(--deep));overflow:hidden}
+.pv .phone{width:min(330px,100%)}
+.pv .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pv .tools .btn{min-height:44px;padding:9px 18px;font-size:15px;color:#f1ead9}
+.pv small{color:rgb(241 234 217/.6);font-size:13px;text-align:center}
+/* bilgi sütunu */
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink2);font-size:15px;min-height:44px}
+.back svg{width:18px;height:18px}
+.info h1{font-size:clamp(40px,5vw,56px);margin:4px 0 12px}
+.info .lead{color:var(--ink2);font-size:17.5px;max-width:56ch}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.draft{margin-top:14px;padding:12px 16px;border-radius:14px;background:#f3e3b8;color:#5b4318;font-size:15px}
+form{margin-top:34px;display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:24px;border-radius:22px;background:var(--paper);border:1px solid var(--line);display:grid;gap:16px}
+legend{float:left;width:100%;padding:0;margin-bottom:4px;font:600 26px/1.1 "Cormorant Garamond",serif}
+legend+*{clear:both}
+fieldset .hint{color:var(--ink2);font-size:14.5px;margin-top:-8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink2)}
+input,textarea{width:100%;font:inherit;font-size:16.5px;color:var(--ink);background:#fff;border:1px solid #d9ceb6;border-radius:12px;padding:11px 14px;min-height:48px;
+  transition:border-color .2s,box-shadow .2s}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgb(184 146 74/.22)}
+input::placeholder,textarea::placeholder{color:#a8a08c}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:block;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid #d9ceb6;background:#fff;font-size:15.5px;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.seg input:checked+span{background:var(--olive);border-color:var(--olive);color:#f6f0e2}
+.seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.side{font-size:13.5px;font-weight:500;color:var(--gold-d);margin-bottom:-6px}
+.send{display:grid;gap:12px;justify-items:start;padding:26px 24px;border-radius:22px;background:var(--olive);color:#f1ead9}
+.send h2{font-size:32px;color:#fbf6ea}
+.send p{color:rgb(241 234 217/.8);max-width:52ch}
+.send .acts{display:flex;flex-wrap:wrap;gap:10px}
+.send .line{color:#f1ead9}
+#peek{position:fixed;right:16px;bottom:16px;z-index:15;box-shadow:0 14px 30px -10px rgb(0 0 0/.4);transition:opacity .3s,transform .3s var(--slow)}
+#peek.off{opacity:0;transform:translateY(20px);pointer-events:none}
+@media (min-width:901px){#peek{display:none}}
+@media (max-width:900px){
+  .lay{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:20px}
+  .pv{position:relative;top:0;order:2}
+  .info{display:contents}
+  .intro{order:1}
+  form{order:3;margin-top:0}
+  .pv .phone{width:min(300px,76vw)}
+}
+/* özet penceresi */
+dialog{width:min(560px,calc(100% - 28px));border:0;border-radius:24px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 40px 100px -20px rgb(0 0 0/.5)}
+dialog::backdrop{background:rgb(20 28 17/.6);backdrop-filter:blur(4px)}
+dialog .in{padding:26px 24px;display:grid;gap:16px}
+dialog h2{font-size:34px}
+dialog pre{margin:0;white-space:pre-wrap;font:15px/1.6 "Jost",sans-serif;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-height:44vh;overflow:auto}
+dialog .acts{display:flex;flex-wrap:wrap;gap:10px}
+dialog .x{justify-self:end;margin:-8px -6px -10px 0;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--ink2)}
+#eksik{padding:12px 16px;border-radius:14px;background:#f3e3b8;color:#5b4318;font-size:15px}
+#bolum{display:grid;gap:10px;font-size:15px}
+#bolum[hidden]{display:none}
+#bolum div{display:flex;flex-wrap:wrap;gap:8px}
+#dmsg{min-height:1.4em;color:var(--gold-d);font-size:15px}
+.nf{padding:100px 0;text-align:center;display:grid;gap:18px;justify-items:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./"><b>Zarif Davetiye</b><span>Dijital davetiye atölyesi</span></a>
+    <nav aria-label="Bölümler">
+      <a href="./#sablonlar">Şablonlar</a>
+      <a href="./#nasil">Nasıl çalışır</a>
+      <a href="./#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="in">
+    <button class="x" type="button" id="dlgX" aria-label="Kapat">×</button>
+    <h2 id="dlgT">Davetiye isteğiniz</h2>
+    <p>Göndermeden önce bir göz atın. Düğmeye dokununca metin kopyalanır ve Instagram mesaj ekranımız açılır; kutuya yapıştırıp gönderin.</p>
+    <p id="eksik" hidden></p>
+    <pre id="sum"></pre>
+    <div id="bolum" hidden></div>
+    <div class="acts">
+      <a class="btn gold" id="dlgIg" target="_blank" rel="noopener" hidden>Metni kopyala ve Instagram'ı aç</a>
+      <a class="btn gold" id="dlgWa" target="_blank" rel="noopener" hidden>WhatsApp'tan gönder</a>
+      <button class="btn dark" type="button" id="dlgCopy">Yalnız metni kopyala</button>
+      <button class="btn line" type="button" id="dlgLink">Önizleme linkini kopyala</button>
+    </div>
+    <p id="dmsg" role="status"></p>
+  </div>
+</dialog>
+
+<a class="btn gold off" id="peek" href="#onizleme">Önizlemeyi gör</a>
+
+<script src="ayarlar.js"></script>
+<script src="sablonlar/liste.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const T = window.TURLER;
+  const id = location.hash.slice(1);
+  const S = window.SABLONLAR.find(s => s.id === id);
+  const app = $("#app");
+
+  if (!S){
+    app.innerHTML = `<div class="nf"><h1>Bu şablon bulunamadı</h1><p>Şablon kaldırılmış ya da link eksik olabilir.</p><a class="btn dark" href="./#sablonlar">Tüm şablonlar</a></div>`;
+  } else {
+    document.title = `${S.ad} · Kişiselleştir · Zarif Davetiye`;
+    const F = [
+      ["n1", "Gelin adı", "Elif"], ["n2", "Damat adı", "Kerem"],
+      ["tarih", "Tarih", "", "date"], ["saat", "Saat", "", "time"],
+      ["a1", "Aile adı", "Yılmaz Ailesi"], ["a1k", "Anne ve baba", "Ahmet & Ayşe"],
+      ["a2", "Aile adı", "Demir Ailesi"], ["a2k", "Anne ve baba", "Mehmet & Fatma"],
+      ["mekan", "Mekân adı", "Zeytinlik Bahçe"], ["adres", "Adres", "Çiçekli Sokak No:7, Urla / İzmir"],
+      ["harita", "Google Haritalar linki (varsa)", "https://maps.app.goo.gl/…", "url"],
+      ["mesaj", "Giriş ekranındaki cümle", "Bu mutlu günümüzde sizi de aramızda görmek isteriz", "area"],
+      ["program", "Program (her satıra bir saat)", "19.00 Karşılama\n19.45 Tören\n20.15 Yemek", "area"],
+      ["kiyafet", "Kıyafet notu", "Şık ve rahat giyinin; tören çim alanda."],
+      ["lcvtel", "Katılım cevapları hangi WhatsApp'a gelsin?", "05xx xxx xx xx", "tel"],
+      ["kisi", "Adınız", "Ad Soyad"], ["tel", "Telefonunuz", "05xx xxx xx xx", "tel"],
+      ["istek", "Eklemek istedikleriniz", "Müzik, renk ya da yazı isteği…", "area"]
+    ];
+    const fld = k => {
+      const [key, lab, ph, ty] = F.find(f => f[0] === k);
+      const inp = ty === "area"
+        ? `<textarea id="f-${key}" name="${key}" maxlength="300" placeholder="${esc(ph)}"></textarea>`
+        : `<input id="f-${key}" name="${key}" type="${ty || "text"}" maxlength="140" placeholder="${esc(ph)}"${ty === "tel" ? ' autocomplete="tel"' : key === "kisi" ? ' autocomplete="name"' : ' autocomplete="off"'}>`;
+      return `<label for="f-${key}">${lab}${inp}</label>`;
+    };
+    const src = S.klasor + "index.html";
+
+    app.innerHTML = `
+    <div class="lay">
+      <div class="pv" id="onizleme">
+        <div class="phone"><div class="scr"><iframe id="pf" src="${esc(src)}" title="${esc(S.ad)} canlı önizleme"></iframe></div></div>
+        <div class="tools">
+          <button class="btn line" type="button" id="replay">Baştan izle</button>
+          <a class="btn line" id="full" target="_blank" rel="noopener" href="${esc(src)}">Tam ekran aç</a>
+        </div>
+        <small>Önizlemede yazdığınız bilgiler görünür; boş alanlarda örnek bilgiler kalır.</small>
+      </div>
+      <div class="info">
+        <div class="intro">
+          <a class="back" href="./#sablonlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tüm şablonlar</a>
+          <h1>${esc(S.ad)}</h1>
+          <p class="lead">${esc(S.ozet)}</p>
+          <div class="row"><div class="dots" aria-label="Renkler">${S.renkler.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</div></div>
+          <div class="row">${S.ozellikler.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>
+          ${S.durum !== "yayinda" ? `<p class="draft">Bu şablon taslak: vitrinde görünmüyor, yalnızca bu linkle açılıyor.</p>` : ""}
+        </div>
+        <form id="frm" novalidate>
+          <fieldset>
+            <legend>Davetiye</legend>
+            <div class="seg" role="radiogroup" aria-label="Davetiye türü">
+              ${S.turler.map((t, i) => `<label><input type="radio" name="tur" id="tur-${t}" value="${t}"${i ? "" : " checked"}><span>${esc(T[t] || t)}</span></label>`).join("")}
+            </div>
+            <div class="two">${fld("n1")}${fld("n2")}</div>
+            <div class="two">${fld("tarih")}${fld("saat")}</div>
+          </fieldset>
+          <fieldset>
+            <legend>Aileler</legend>
+            <p class="side">Gelin tarafı</p>
+            <div class="two">${fld("a1")}${fld("a1k")}</div>
+            <p class="side">Damat tarafı</p>
+            <div class="two">${fld("a2")}${fld("a2k")}</div>
+          </fieldset>
+          <fieldset>
+            <legend>Mekân</legend>
+            ${fld("mekan")}${fld("adres")}${fld("harita")}
+            ${fld("mesaj")}
+          </fieldset>
+          ${S.ek ? `<fieldset>
+            <legend>Program ve katılım</legend>
+            ${fld("program")}${fld("kiyafet")}${fld("lcvtel")}
+            <p class="hint">Misafir "Katılım" düğmesinden cevabını yazar, WhatsApp mesajı size hazır gelir. Numara boşken önizleme kimseye mesaj göndermez.</p>
+          </fieldset>` : ""}
+          <fieldset>
+            <legend>Size ulaşalım</legend>
+            <p class="hint">Bu bilgiler davetiyede görünmez, yalnızca isteğinizle birlikte bize gelir.</p>
+            <div class="two">${fld("kisi")}${fld("tel")}</div>
+            ${fld("istek")}
+          </fieldset>
+          <div class="send">
+            <h2>Beğendiniz mi?</h2>
+            <p>Bilgilerinizi Instagram'dan bize iletin; fiyatı konuşalım, davetiyenizi hazırlayıp size özel linkini gönderelim.</p>
+            <div class="acts">
+              <button class="btn gold" type="submit">Bu davetiyeyi istiyorum</button>
+              <button class="btn line" type="button" id="clear">Formu temizle</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>`;
+
+    /* telefon çerçevesi ölçeği */
+    const scr = $(".pv .scr"), pf = $("#pf");
+    const fit = () => pf.style.transform = `scale(${scr.clientWidth / 390})`;
+    const ro = new ResizeObserver(fit); ro.observe(scr); fit();
+
+    /* form → önizleme */
+    const frm = $("#frm");
+    const KEYS = ["n1", "n2", "tarih", "saat", "a1", "a1k", "a2", "a2k", "mekan", "adres", "harita", "mesaj", ...(S.ek ? ["program", "kiyafet", "lcvtel"] : [])];
+    const ALL = [...KEYS, "kisi", "tel", "istek"];
+    const val = () => {
+      const o = { tur: (frm.querySelector("input[name=tur]:checked") || {}).value || S.turler[0] };
+      ALL.forEach(k => o[k] = $("#f-" + k).value.trim());
+      return o;
+    };
+    const qs = o => { const p = new URLSearchParams(); p.set("tur", o.tur); KEYS.forEach(k => o[k] && p.set(k, o[k])); return p.toString(); };
+    const DKEY = "zarf-taslak-" + S.id;
+    let ready = false, touched = false, tm = null, pendOpen = true;
+    /* Şablon açıldıktan sonra giriş ekranını siler ama bilgileri yazarken onu arar; yerine görünmez bir eş konur.
+       Çerçeveye erişilemezse önizleme yeni bilgilerle açık halde yeniden yüklenir. */
+    const girisVar = () => {
+      try {
+        const d = pf.contentDocument;
+        if (!d.getElementById("introNames")){
+          const x = d.createElement("div"); x.hidden = true; x.style.display = "none";
+          x.innerHTML = '<p id="introKick"></p><h1 id="introNames"></h1><p id="introSub"></p>';
+          d.body.append(x);
+        }
+        return true;
+      } catch { return false; }
+    };
+    const send = open => {
+      if (!ready) return;
+      if (girisVar() || open) pf.contentWindow.postMessage({ type: "zarf:set", data: val(), open }, "*");
+      else { ready = false; pf.src = `${src}?ac=1&${qs(val())}`; }
+    };
+    const push = () => { if (!ready) return; send(pendOpen); pendOpen = false; };   // ilk düzenleme davetiyeyi açar
+    const sync = () => {
+      $("#full").href = `${src}?${qs(val())}`;
+      try { localStorage.setItem(DKEY, JSON.stringify(val())); } catch {}
+    };
+    addEventListener("message", e => {
+      if (e.source !== pf.contentWindow || !e.data || e.data.type !== "zarf:ready") return;
+      ready = true;
+      if (touched) push();
+    });
+    frm.addEventListener("input", () => {
+      touched = true;
+      clearTimeout(tm); tm = setTimeout(() => { push(); sync(); }, 180);
+    });
+    $("#replay").addEventListener("click", () => { ready = false; pf.src = `${src}?${qs(val())}`; });
+    $("#clear").addEventListener("click", () => {
+      frm.reset(); try { localStorage.removeItem(DKEY); } catch {}
+      send(false); sync();
+    });
+
+    /* önceki taslağı geri yükle */
+    try {
+      const d = JSON.parse(localStorage.getItem(DKEY) || "null");
+      if (d){
+        ALL.forEach(k => { if (d[k]) $("#f-" + k).value = d[k]; });
+        const r = $("#tur-" + d.tur); if (r) r.checked = true;
+        touched = true; pendOpen = false; sync();
+      }
+    } catch {}
+
+    /* istek özeti */
+    const MON = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+    const DAY = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+    const summary = o => {
+      let tarih = "";
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(o.tarih);
+      if (m){ const d = new Date(+m[1], m[2] - 1, +m[3]); tarih = `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()} ${DAY[d.getDay()]}`; }
+      /* her alan ayrı satırda ve sabit adla: _kaynak/siparis.py bu metni okur, adları değiştirme */
+      const tek = (s, a) => (s || "").split(/\s*\n+\s*/).filter(Boolean).join(a);
+      return ["Merhaba, bu davetiyeyi istiyorum.", ...[
+        ["Şablon", S.ad], ["Tür", T[o.tur]], ["Gelin", o.n1], ["Damat", o.n2], ["Tarih", tarih], ["Saat", o.saat.replace(":", ".")],
+        ["Gelin ailesi", o.a1], ["Gelinin anne babası", o.a1k], ["Damat ailesi", o.a2], ["Damadın anne babası", o.a2k],
+        ["Mekân", o.mekan], ["Adres", o.adres], ["Harita", o.harita], ["Giriş cümlesi", tek(o.mesaj, " ")],
+        ["Program", S.ek && tek(o.program, " ; ")], ["Kıyafet", S.ek && o.kiyafet], ["Katılım telefonu", S.ek && o.lcvtel],
+        ["Ad soyad", o.kisi], ["Telefon", o.tel], ["Ek istek", tek(o.istek, " ")]
+      ].filter(x => x[1]).map(x => `${x[0]}: ${x[1]}`)].join("\n");
+    };
+    /* Instagram mesajı en çok 1000 karakter; uzun metin satır ortasından kesilmeden bölünür */
+    const bol = s => s.split("\n").reduce((B, x) => {
+      const son = B[B.length - 1];
+      if (son && (son + "\n" + x).length <= 950) B[B.length - 1] = son + "\n" + x; else B.push(x);
+      return B;
+    }, []);
+    const dlg = $("#dlg"), dmsg = $("#dmsg");
+    let text = "";
+    frm.addEventListener("submit", e => {
+      e.preventDefault();
+      const o = val();
+      text = summary(o);
+      $("#sum").textContent = text;
+      const wa = window.SITE.whatsapp ? `https://wa.me/${window.SITE.whatsapp}?text=${encodeURIComponent(text)}` : "";
+      $("#dlgWa").hidden = !wa; if (wa) $("#dlgWa").href = wa;
+      const ig = window.SITE.instagram ? `https://ig.me/m/${window.SITE.instagram}` : "", P = bol(text), bl = $("#bolum");
+      $("#dlgIg").hidden = !ig; if (ig) $("#dlgIg").href = ig;
+      $("#dlgIg").textContent = P.length > 1 ? "1. mesajı kopyala ve Instagram'ı aç" : "Metni kopyala ve Instagram'ı aç";
+      $("#dlgIg").onclick = () => { copy(P[0], P.length > 1 ? "1. mesaj kopyalandı. Yapıştırıp gönderin, sonra buraya dönüp sıradakini kopyalayın." : "Metin kopyalandı. Instagram'da mesaj kutusuna yapıştırıp gönderin."); };
+      bl.hidden = P.length < 2;
+      if (P.length > 1){
+        bl.innerHTML = `<p>Metin uzun olduğu için ${P.length} mesajda gönderiliyor.</p><div>${P.map((_, i) => `<button class="btn line" type="button" data-b="${i}">${i + 1}. mesajı kopyala</button>`).join("")}</div>`;
+        bl.onclick = e => { const b = e.target.closest("[data-b]"); if (b) copy(P[+b.dataset.b], `${+b.dataset.b + 1}. mesaj kopyalandı.`); };
+      }
+      const ek = [["n1", "gelin adı"], ["n2", "damat adı"], ["tarih", "tarih"], ["saat", "saat"], ["mekan", "mekân"], ["adres", "adres"]].filter(x => !o[x[0]]).map(x => x[1]);
+      $("#eksik").hidden = !ek.length;
+      $("#eksik").textContent = `Henüz boş: ${ek.join(", ")}. İsterseniz şimdi tamamlayın, isterseniz yazışırken söyleyin.`;
+      dmsg.textContent = wa || ig ? "" : "Metni kopyalayıp bize iletebilirsiniz.";
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+    const copy = async (s, ok) => {
+      try { await navigator.clipboard.writeText(s); dmsg.textContent = ok; }
+      catch {
+        const a = document.createElement("textarea"); a.value = s; a.style.cssText = "position:fixed;opacity:0"; dlg.append(a); a.select();
+        const oldu = document.execCommand("copy"); a.remove();
+        dmsg.textContent = oldu ? ok : "Kopyalanamadı; metni seçip elle kopyalayabilirsiniz.";
+      }
+    };
+    $("#dlgCopy").addEventListener("click", () => copy(text, "Metin kopyalandı."));
+    $("#dlgLink").addEventListener("click", () => copy(new URL(`${src}?${qs(val())}`, location.href).href, "Önizleme linki kopyalandı. Bu link örnek önizlemedir, rozetli görünür."));
+    $("#dlgX").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+    /* telefonda: önizleme görünmüyorsa kısa yol düğmesi */
+    const peek = $("#peek");
+    let pvVis = true;
+    const upd = () => peek.classList.toggle("off", pvVis || !touched);
+    const io = new IntersectionObserver(es => { pvVis = es[0].isIntersecting; upd(); }, { threshold: .25 });
+    io.observe($("#onizleme"));
+    frm.addEventListener("input", upd);
+  }
+  addEventListener("hashchange", () => location.reload());
+}
+</script>
+</body>
+</html>

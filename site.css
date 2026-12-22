@@ -1,0 +1,70 @@
+:root{
+  color-scheme:light;
+  --deep:#1d2919; --olive:#2f4128; --olive2:#3d5234;
+  --cream:#f4efe4; --paper:#fbf8f1; --line:#e2d9c6;
+  --ink:#26301f; --ink2:#5b6552;
+  --gold:#b8924a; --gold-l:#e5cd94; --gold-d:#8a6b2f;
+  --sage:#8ea488;
+  --slow:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16.5px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,50px)}
+h3{font-size:26px}
+p{margin:0}
+.wrap{width:min(100% - 32px,1200px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- üst çubuk ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgb(29 41 25/.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgb(229 205 148/.14);color:#f6f0e2}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{white-space:nowrap;font:400 36px/1 "Pinyon Script",cursive;color:var(--gold-l)}
+.logo span{font-size:13px;color:rgb(246 240 226/.7)}
+.top nav{display:flex;gap:4px}
+.top nav a{white-space:nowrap;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;color:rgb(246 240 226/.85);transition:background .25s,color .25s}
+.top nav a:hover{background:rgb(255 255 255/.08);color:#fff}
+@media (max-width:640px){.logo span{display:none}.logo b{font-size:27px}.top .wrap{gap:6px}.top nav a[href$="#nasil"]{display:none}.top nav a{padding:10px 9px;font-size:14px}}
+
+/* ---------- düğmeler ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:999px;
+  font:500 16px/1.2 "Jost",system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;
+  transition:transform .3s var(--slow),background .25s,box-shadow .3s,border-color .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.gold{background:var(--gold);color:#1d2210;border-color:var(--gold)}
+.btn.gold:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 14px 30px -12px rgb(184 146 74/.6)}
+.btn.dark{background:var(--olive);color:#f6f0e2}
+.btn.dark:hover{background:var(--olive2);transform:translateY(-2px)}
+.btn.line{border-color:currentColor;background:transparent}
+.btn.line:hover{transform:translateY(-2px);background:rgb(127 127 100/.1)}
+.btn[hidden]{display:none}
+
+/* ---------- telefon çerçevesi (içinde 390x844 şablon ölçeklenir) ---------- */
+.phone{position:relative;width:min(330px,78vw);border-radius:46px;padding:11px;background:#0f140d;
+  box-shadow:0 0 0 1px rgb(229 205 148/.25),0 40px 90px -30px rgb(0 0 0/.65),inset 0 0 0 2px #2b3326}
+.phone .scr{position:relative;width:100%;aspect-ratio:390/844;border-radius:36px;overflow:hidden;background:#2f4128}
+.phone iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
+.phone::before{content:"";position:absolute;z-index:2;top:20px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:20px;background:#0f140d}
+
+/* ---------- alt bilgi ---------- */
+.foot{background:var(--deep);color:#e9e2d1;padding:64px 0 40px}
+.foot .wrap{display:grid;gap:28px}
+.foot h2{color:#fbf6ea}
+.foot p{color:rgb(233 226 209/.78);max-width:56ch}
+.foot .row{display:flex;flex-wrap:wrap;gap:12px}
+.foot small{color:rgb(233 226 209/.55);font-size:13px;border-top:1px solid rgb(229 205 148/.15);padding-top:20px}
+
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:13.5px;background:rgb(142 164 136/.18);color:var(--ink)}
+.dots{display:flex;gap:6px}
+.dots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:500;background:#f3e3b8;color:#6b5020}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
+}

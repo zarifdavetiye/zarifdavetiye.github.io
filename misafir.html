@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misafir linkleri · Zarif Davetiye</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2919">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start;padding:48px 0 90px}
+h1{font-size:clamp(40px,5vw,56px)}
+.lead{color:var(--ink2);margin:12px 0 26px;font-size:17.5px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,textarea{width:100%;font:inherit;font-size:16.5px;color:var(--ink);background:#fff;border:1px solid #d9ceb6;border-radius:12px;padding:11px 14px;min-height:48px}
+textarea{min-height:200px;resize:vertical;line-height:1.5}
+#mesaj{min-height:104px}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+small{color:var(--ink2);font-weight:400;font-size:14px}
+.sonuc{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
+.sonuc h2{font-size:32px;margin-bottom:6px}
+ul{list-style:none;margin:14px 0 0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+li b{font-weight:500;font-size:17px;overflow-wrap:anywhere}
+li div{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+li .btn{min-height:44px;padding:8px 14px;font-size:15px}
+li .qr{grid-column:1/-1;justify-content:center}
+li svg{width:200px;height:200px;background:#fff;border-radius:12px}
+#durum{min-height:1.5em;color:var(--gold-d)}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:28px}}
+@media (max-width:480px){li{grid-template-columns:minmax(0,1fr)}li div{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><b>Zarif Davetiye</b><span>Dijital davetiye atölyesi</span></a>
+  <nav aria-label="Bölümler"><a href="./#sablonlar">Şablonlar</a><a href="./#iletisim">İletişim</a></nav>
+</div></header>
+<main class="wrap">
+  <div>
+    <h1>Misafir linkleri</h1>
+    <p class="lead">İsimleri yapıştırın. Her misafir davetiyeyi kendi adıyla açar, katılım formunda adı hazır gelir.</p>
+    <form id="f" novalidate>
+      <label for="adres">Davetiyenizin adresi<input id="adres" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+      <label for="isimler">Misafirler, her satıra bir isim ya da aile<textarea id="isimler" placeholder="Ayşe Teyze ve ailesi&#10;Mehmet Bey&#10;Zeynep ve Can"></textarea></label>
+      <label for="mesaj">WhatsApp mesajı<textarea id="mesaj">Sevgili {isim}, bu mutlu günümüzde sizi de aramızda görmek isteriz. Davetiyeniz: {link}</textarea>
+        <small>{isim} ve {link} her misafir için kendiliğinden doldurulur.</small></label>
+    </form>
+  </div>
+  <section class="sonuc" aria-label="Hazır linkler">
+    <h2 id="kac">Linkler burada</h2>
+    <p id="durum" role="status">Adresi ve en az bir ismi yazın.</p>
+    <button class="btn dark" type="button" id="hepsi" hidden>Bütün listeyi kopyala</button>
+    <ul id="liste"></ul>
+    <p><small>Liste hiçbir yere gönderilmez, yalnızca bu tarayıcıda saklanır.</small></p>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), K = "zarf-misafir", A = ["adres", "isimler", "mesaj"];
+  let L = [];
+  try { const d = JSON.parse(localStorage.getItem(K) || "{}"); A.forEach(k => { if (d[k]) $(k).value = d[k]; }); } catch {}
+  const link = (u, ad) => { const x = new URL(u); x.searchParams.set("misafir", ad); return x.href; };
+  const metin = o => $("mesaj").value.replaceAll("{isim}", () => o.ad).replaceAll("{link}", () => o.url);
+  const de = s => $("durum").textContent = s;
+  const kopya = async (s, ok) => { try { await navigator.clipboard.writeText(s); de(ok); } catch { de("Kopyalanamadı; linki basılı tutup kopyalayabilirsiniz."); } };
+  const dugme = (ad, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn line"; b.textContent = ad; b.onclick = fn; return b; };
+  function qr(li, o){
+    const v = li.querySelector(".qr"); if (v){ v.remove(); return; }
+    if (!window.qrcode){ de("QR kod aracı yüklenemedi, internet bağlantınızı kontrol edin."); return; }
+    const q = qrcode(0, "M"); q.addData(unescape(encodeURIComponent(o.url))); q.make();
+    const n = q.getModuleCount(), d = document.createElement("div"); d.className = "qr"; let p = "";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) p += `M${x + 4} ${y + 4}h1v1h-1z`;
+    d.innerHTML = `<svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="QR kod"><path d="${p}" fill="#1d2919"/></svg>`;
+    li.append(d);
+  }
+  function ciz(){
+    try { localStorage.setItem(K, JSON.stringify(Object.fromEntries(A.map(k => [k, $(k).value])))); } catch {}
+    const ad = [...new Set($("isimler").value.split("\n").map(x => x.trim().slice(0, 60)).filter(Boolean))].slice(0, 600);
+    let u = $("adres").value.trim(); if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+    let ok = false; try { ok = new URL(u).hostname.includes("."); } catch {}
+    L = ok ? ad.map(a => ({ ad: a, url: link(u, a) })) : [];
+    $("kac").textContent = L.length ? `${L.length} link hazır` : "Linkler burada";
+    de(L.length ? "" : u && !ok ? "Davetiye adresi eksik görünüyor." : "Adresi ve en az bir ismi yazın.");
+    $("hepsi").hidden = !L.length;
+    $("liste").replaceChildren(...L.map(o => {
+      const li = document.createElement("li"), b = document.createElement("b"), d = document.createElement("div"), w = document.createElement("a");
+      b.textContent = o.ad; w.className = "btn dark"; w.textContent = "WhatsApp"; w.target = "_blank"; w.rel = "noopener";
+      w.onpointerdown = w.onfocus = () => w.href = "https://wa.me/?text=" + encodeURIComponent(metin(o)); w.onfocus();
+      d.append(w, dugme("Kopyala", () => kopya(o.url, `${o.ad} için link kopyalandı.`)), dugme("QR", () => qr(li, o)));
+      li.append(b, d); return li;
+    }));
+  }
+  $("hepsi").onclick = () => kopya(L.map(o => `${o.ad}: ${o.url}`).join("\n"), "Bütün liste kopyalandı.");
+  let t; $("f").addEventListener("input", () => { clearTimeout(t); t = setTimeout(ciz, 200); });
+  $("f").addEventListener("submit", e => e.preventDefault());
+  ciz();
+}
+</script>
+</body>
+</html>
