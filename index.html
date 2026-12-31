@@ -225,6 +225,7 @@
 
 <script src="ayarlar.js"></script>
 <script src="sablonlar/liste.js"></script>
+<script src="vitrin.js"></script>
 <script src="ortak.js"></script>
 <script>
 {
@@ -232,7 +233,8 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const T = window.TURLER;
   const owner = location.hash === "#taslaklar";
-  const list = window.SABLONLAR.filter(s => owner || s.durum === "yayinda").sort((a, b) => (a.sira || 999) - (b.sira || 999));
+  const sec_ = () => window.SABLONLAR.filter(s => owner || s.durum === "yayinda" && !VITRIN.gizli.has(s.id)).sort((a, b) => (a.sira || 999) - (b.sira || 999));
+  let list = sec_();
   const ST = window.STILLER;
   let tur = "", stil = "";
 
@@ -260,27 +262,38 @@
   const suzgec = (el, M, var_, sec) => {
     const k = Object.keys(M).filter(x => list.some(s => var_(s).includes(x)));
     el.innerHTML = [["", "Tümü"], ...k.map(x => [x, M[x]])].map(([x, v]) => `<button type="button" data-t="${x}" aria-pressed="${!x}">${esc(v)}</button>`).join("");
-    el.addEventListener("click", e => {
+    el.onclick = e => {
       const b = e.target.closest("button"); if (!b) return;
       sec(b.dataset.t);
       el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
       draw();
-    });
+    };
   };
-  suzgec($("#filt"), T, s => s.turler, v => tur = v);
-  suzgec($("#stil"), ST, s => s.stil || [], v => stil = v);
+  const suzgecler = () => {
+    tur = stil = "";
+    suzgec($("#filt"), T, s => s.turler, v => tur = v);
+    suzgec($("#stil"), ST, s => s.stil || [], v => stil = v);
+  };
+  suzgecler();
 
   /* üstteki telefonda birkaç şablon denenebilir */
   const hf = document.querySelector(".hero iframe");
-  $("#pick").innerHTML = ["zeytin-dali", "alyanslar", "kugu-gol", "muhur"].map(i => list.find(s => s.id === i)).filter(Boolean)
-    .map((s, i) => `<button type="button" data-i="${esc(s.id)}" aria-pressed="${!i}">${esc(s.ad)}</button>`).join("");
+  let acik = "zeytin-dali";
+  const telefon = s => { acik = s.id; hf.src = s.klasor + "index.html"; hf.title = s.ad + " şablonunun canlı önizlemesi"; };
+  const secenekler = () => {
+    const ilk = ["zeytin-dali", "alyanslar", "kugu-gol", "muhur"].map(i => list.find(s => s.id === i)).filter(Boolean);
+    const P = [...ilk, ...list.filter(s => !ilk.includes(s))].slice(0, 4);
+    if (P.length && !P.some(s => s.id === acik)) telefon(P[0]);
+    $("#pick").innerHTML = P.map(s => `<button type="button" data-i="${esc(s.id)}" aria-pressed="${s.id === acik}">${esc(s.ad)}</button>`).join("");
+  };
+  secenekler();
   $("#pick").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    const s = list.find(x => x.id === b.dataset.i);
-    hf.src = s.klasor + "index.html"; hf.title = s.ad + " şablonunun canlı önizlemesi";
+    telefon(list.find(x => x.id === b.dataset.i));
     $("#pick").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
   });
   draw();
+  VITRIN.tazele(() => { list = sec_(); suzgecler(); secenekler(); draw(); });
 
   const FEATS = [
     ["Hareketli açılış", "Kimi videoyla, kimi üç boyutlu bir sahneyle başlar; ilk saniyede havayı kurar.", `<path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/>`],

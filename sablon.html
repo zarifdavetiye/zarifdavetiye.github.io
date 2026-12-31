@@ -129,13 +129,15 @@ dialog .x{justify-self:end;margin:-8px -6px -10px 0;width:44px;height:44px;borde
 
 <script src="ayarlar.js"></script>
 <script src="sablonlar/liste.js"></script>
+<script src="vitrin.js"></script>
 <script>
 {
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const T = window.TURLER;
   const id = location.hash.slice(1);
-  const S = window.SABLONLAR.find(s => s.id === id);
+  const S = window.SABLONLAR.find(s => s.id === id && !VITRIN.gizli.has(id));
+  VITRIN.tazele(() => { if (VITRIN.gizli.has(id) === !!S) location.reload(); });   // bu şablon az önce kaldırıldı ya da geri geldi
   const app = $("#app");
 
   if (!S){

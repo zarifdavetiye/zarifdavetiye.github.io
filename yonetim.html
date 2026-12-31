@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Şablon seçimi · Zarif Davetiye</title>
+<meta name="theme-color" content="#1d2919">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+[hidden]{display:none!important}
+main{padding:32px 0 130px}
+main h1{font-size:clamp(34px,5vw,48px)}
+.acik{color:var(--ink2);max-width:60ch;margin-top:10px}
+.arac{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 20px;align-items:center}
+.arac input{flex:1 1 220px;min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
+.arac button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.arac button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#f6f0e2}
+.toplu{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:18px}
+.k{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.k .im{position:relative;display:block;aspect-ratio:3/4;background:var(--olive)}
+.k img{width:100%;height:100%;object-fit:cover;object-position:center 6%}
+.k .im span{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radius:999px;background:rgb(20 28 17/.8);color:#f6f0e2;font-size:14px}
+.k .bd{padding:14px;display:grid;gap:10px;flex:1;align-content:space-between}
+.k h2{font-size:22px}
+.k small{display:block;margin-top:5px;color:var(--ink2);font-size:14px}
+.k button{min-height:44px;border-radius:999px;border:1px solid #a8483a;background:transparent;color:#963c2f;font:500 15px "Jost",sans-serif;cursor:pointer}
+.k.yok img{filter:grayscale(1);opacity:.4}
+.k.yok h2{text-decoration:line-through;color:var(--ink2)}
+.k.yok button{border-color:var(--olive);background:var(--olive);color:#f6f0e2}
+.k.fark{outline:2px solid var(--gold);outline-offset:-1px}
+.cubuk{position:fixed;inset:auto 0 0;z-index:30;background:var(--deep);color:#f6f0e2;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.cubuk .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.cubuk p{flex:1 1 220px;font-size:15.5px;line-height:1.4}
+.cubuk div div{display:flex;gap:10px}
+.cubuk .btn.line{color:#f6f0e2}
+.cubuk .btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.bos{grid-column:1/-1;color:var(--ink2);padding:30px 0}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.k .bd{padding:11px}.k h2{font-size:19px}.toplu button{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="./"><b>Zarif Davetiye</b><span>Şablon seçimi</span></a><nav><a href="./" target="_blank" rel="noopener">Siteyi aç</a></nav></div></header>
+<main class="wrap">
+  <h1>Sitede hangi davetiyeler kalsın?</h1>
+  <p class="acik" id="acik">Yükleniyor…</p>
+  <div id="panel" hidden>
+    <div class="arac">
+      <input id="ara" type="search" placeholder="Davetiye ara" aria-label="Davetiye ara" autocomplete="off">
+      <button type="button" data-f="" aria-pressed="true"></button>
+      <button type="button" data-f="var" aria-pressed="false"></button>
+      <button type="button" data-f="yok" aria-pressed="false"></button>
+      <div class="toplu"><button type="button" data-hepsi="sil">Listedekilerin hepsini sil</button><button type="button" data-hepsi="geri">Listedekilerin hepsini geri getir</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<div class="cubuk" id="cubuk" hidden><div class="wrap">
+  <p id="durum" role="status"></p>
+  <div><button class="btn line" type="button" id="vazgec">Vazgeç</button><button class="btn gold" type="button" id="kaydet">Kaydet</button></div>
+</div></div>
+<script src="ayarlar.js"></script>
+<script src="sablonlar/liste.js"></script>
+<script src="vitrin.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const kucuk = s => s.toLocaleLowerCase("tr");
+  const L = window.SABLONLAR.filter(s => s.durum === "yayinda").sort((a, b) => (a.sira || 999) - (b.sira || 999));
+  const U = VITRIN.adres, anahtar = new URLSearchParams(location.hash.slice(1)).get("k") || "";
+  let kayitli = new Set(), secim = new Set(), suz = "", mesgul = false;
+
+  const iste = async d => {
+    const r = await fetch(U, { method: "POST", body: JSON.stringify({ ...d, anahtar }) });   // düz metin gövde: ön istek gerekmez
+    const c = await r.json();
+    if (!c.ok) throw new Error(c.error);
+    return new Set(c.gizli);
+  };
+  const HATA = { anahtar: "Bu link geçerli değil. Size gönderilen linkin tamamını açtığınızdan emin olun.", hepsi: "En az bir davetiye sitede kalmalı." };
+  const hata = e => HATA[e.message] || "Bağlantı kurulamadı. İnternetinizi kontrol edip yeniden deneyin.";
+
+  const degisen = () => L.filter(s => secim.has(s.id) !== kayitli.has(s.id));
+  const liste = () => { const q = kucuk($("#ara").value.trim()); return L.filter(s => (!suz || secim.has(s.id) === (suz === "yok")) && (!q || kucuk(s.ad).includes(q))); };
+  const ciz = () => {
+    $("#grid").innerHTML = liste().map(s => `<article class="k" data-id="${esc(s.id)}">
+      <a class="im" href="${esc(s.klasor)}index.html" target="_blank" rel="noopener" aria-label="${esc(s.ad)} davetiyesini aç"><img src="${esc(s.kapak)}" alt="" loading="lazy"><span>Aç ve bak</span></a>
+      <div class="bd"><div><h2>${esc(s.ad)}</h2><small></small></div><button type="button"></button></div></article>`).join("") || `<p class="bos">Burada davetiye yok.</p>`;
+    boya();
+  };
+  const boya = m => {
+    $$(".k").forEach(k => {
+      const id = k.dataset.id, yok = secim.has(id), fark = yok !== kayitli.has(id), ad = L.find(s => s.id === id).ad;
+      k.classList.toggle("yok", yok); k.classList.toggle("fark", fark);
+      k.querySelector("small").textContent = yok ? (fark ? "Kaydedince silinecek" : "Silindi") : (fark ? "Kaydedince geri gelecek" : "Sitede");
+      const b = k.querySelector("button"); b.textContent = yok ? "Geri getir" : "Sil"; b.setAttribute("aria-label", `${ad}: ${b.textContent}`);
+    });
+    const yok = L.filter(s => secim.has(s.id)).length, n = degisen().length;
+    const Y = { "": `Tümü (${L.length})`, var: `Kalanlar (${L.length - yok})`, yok: `Silinenler (${yok})` };
+    $$("[data-f]").forEach(b => { b.textContent = Y[b.dataset.f]; b.setAttribute("aria-pressed", b.dataset.f === suz); });
+    $("#kaydet").disabled = mesgul || !n || yok === L.length;
+    $("#vazgec").disabled = mesgul || !n;
+    $("#durum").textContent = m || (yok === L.length ? HATA.hepsi : n ? `${n} değişiklik henüz kaydedilmedi.` : `Sitede ${L.length - yok} davetiye var.`);
+  };
+
+  $("#grid").onclick = e => {
+    const b = e.target.closest("button"); if (!b || mesgul) return;
+    const id = b.closest(".k").dataset.id;
+    secim.has(id) ? secim.delete(id) : secim.add(id);
+    boya();                                                  // kart yerinde kalır; süzgeç bir sonraki dokunuşta uygulanır
+  };
+  $("#ara").oninput = ciz;
+  $$("[data-f]").forEach(b => b.onclick = () => { suz = b.dataset.f; ciz(); });
+  $$("[data-hepsi]").forEach(b => b.onclick = () => { if (mesgul) return; liste().forEach(s => b.dataset.hepsi === "sil" ? secim.add(s.id) : secim.delete(s.id)); ciz(); });
+  $("#vazgec").onclick = () => { secim = new Set(kayitli); ciz(); };
+  $("#kaydet").onclick = async () => {
+    const D = degisen().map(s => s.id);
+    mesgul = true; boya("Kaydediliyor…");
+    let m;
+    try {
+      kayitli = await iste({ is: "kaydet", sil: D.filter(i => secim.has(i)), geri: D.filter(i => !secim.has(i)), hepsi: L.map(s => s.id) });
+      secim = new Set(kayitli); VITRIN.yaz([...kayitli]);
+      m = "Kaydedildi. Site güncellendi.";
+    } catch (e) { m = "Kaydedilemedi. " + hata(e); }
+    mesgul = false; ciz(); boya(m);
+  };
+  addEventListener("beforeunload", e => { if (degisen().length) e.preventDefault(); });
+  addEventListener("hashchange", () => location.reload());
+
+  (async () => {
+    if (!U) return $("#acik").textContent = "Bu sayfa henüz hazır değil.";
+    if (!anahtar) return $("#acik").textContent = HATA.anahtar;
+    try { kayitli = await iste({ is: "bak" }); } catch (e) { return $("#acik").textContent = hata(e); }
+    secim = new Set(kayitli);
+    $("#acik").textContent = "İstemediğiniz davetiyede Sil düğmesine basın, bitince alttan Kaydet deyin. Silinenler siteden kalkar; buradan istediğiniz zaman geri getirebilirsiniz.";
+    $("#panel").hidden = $("#cubuk").hidden = false; ciz();
+  })();
+}
+</script>
+</body>
+</html>
